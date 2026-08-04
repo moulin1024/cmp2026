@@ -55,10 +55,10 @@ in Two-Dimensional Navier--Stokes Equations}
 \orgaddress{\street{Gie{\ss}enbachstra{\ss}e 2}, \city{Garching},
 \postcode{85748}, \country{Germany}}}
 
-\abstract{We prove scale-resolved polynomial lower bounds on the mean inverse energy flux for stationary solutions of the two-dimensional stochastic Navier--Stokes equations. The flow is posed on a fixed torus and driven by additive noise in a high-wavenumber annulus with fixed total energy injection. For every $0<\nu_L\leq 1$ and every cutoff \(1\leq K<L\), we obtain
+\abstract{\unboldmath We prove scale-resolved polynomial lower bounds on the mean inverse energy flux for stationary solutions of the two-dimensional stochastic Navier--Stokes equations. The flow is posed on a fixed torus and driven by additive noise in a high-wavenumber annulus with fixed total energy injection. We show that, for all sufficiently large forcing wavenumbers \(L\), viscosities \(0<\nu_L\leq1\), and subforcing cutoffs \(1\leq K<L\), the inverse energy flux $F_L$ satisfies
 \[
-F_L(K)\gtrsim \nu_L^{18}K^6L^{-22}.
-\]Thus the result is a three-parameter bound and does not rely on a prescribed asymptotic relation between viscosity, forcing wavenumber, and cutoff. The proof is carried out directly for the full stochastic equation. Nearly cancelling pairs of forced modes generate an aggregate second-order bracket across an unforced output band, and a vector-valued stationary observability inequality converts this bracket into a quantitative band variance. The exact spectral balance then turns this variance estimate into a lower bound on inverse flux. A second consequence of the energy and enstrophy balances excludes dissipation solely above the forcing annulus. We also construct a uniformly nondegenerate, logarithmic-depth atlas of triad relations leading from intermediate to lower wavenumbers. These results separate direct creation of low-frequency activity and global spectral evacuation from the signed dynamical propagation still required for a constant-flux inverse cascade.}
+F_L(K)\gtrsim \nu_L^{18}K^6L^{-22},
+\]with no prescribed scaling relation among \(L\), \(K\), and \(\nu_L\). The proof is carried out directly for the full stochastic equation. Nearly cancelling pairs of forced modes generate an aggregate second-order bracket across an unforced output band, and a vector-valued stationary observability inequality converts this bracket into a quantitative band variance. The exact spectral balance then turns this variance estimate into a lower bound on inverse flux. A second consequence of the energy and enstrophy balances excludes dissipation solely above the forcing annulus. We also construct a uniformly nondegenerate, logarithmic-depth atlas of triad relations leading from intermediate to lower wavenumbers. These results separate direct creation of low-frequency activity and global spectral evacuation from the signed dynamical propagation still required for a constant-flux inverse cascade.}
 
 \keywords{two-dimensional turbulence, inverse energy flux, stochastic Navier--Stokes equations, stationary measures, spectral energy transfer}
 
@@ -364,8 +364,17 @@ The numerical exponents in \eqref{eq:main-bound}--\eqref{eq:algebraic-cutoff-cor
 
 \section{Second-order transfer geometry}\label{sec:geometry}
 
-We first quantify the direct high--high-to--low interaction uniformly over a
-range of output modes.  Recall the real forced coordinates and noise
+We first quantify the direct high--high-to--low triad interaction, as illustrated in Figure \ref{fig:forcing-geometry}, uniformly over a
+range of output modes.  
+
+\begin{figure}[!ht]
+\centering
+\resizebox{0.78\linewidth}{!}{\input{figures/forcing_annulus_geometry_tikz.tex}}
+\caption{Nearly cancelling forced wavevectors $p$ and $q$ produce an unforced output $m=p+q$.  A positive-area sector supplies $O(L^2)$ driver-disjoint pairs. }
+\label{fig:forcing-geometry}
+\end{figure}
+
+Recall the real forced coordinates and noise
 directions from \eqref{eq:forced-coordinate-set}, and set
 \begin{equation}\label{eq:noise-directions}
 \mathsf X_j=D_{\xi_j},
@@ -581,15 +590,15 @@ $b_L(\omega)=\Q(\omega)-\nu_LA\omega$, then
 =[\mathsf X_i,[\mathsf X_j,b_L]]h_{m,\theta}.
 \end{equation}
 Thus the strength of the direct response grows with the output wavenumber.
-Figure~\ref{fig:forcing-geometry} illustrates the corresponding
-high--high-to--low geometry.
+% Figure~\ref{fig:forcing-geometry} illustrates the corresponding
+% high--high-to--low triad geometry.
 
-\begin{figure}[!ht]
-\centering
-\resizebox{0.78\linewidth}{!}{\input{figures/forcing_annulus_geometry_tikz.tex}}
-\caption{Nearly cancelling forced wavevectors $p$ and $q$ produce an unforced output $m=p+q$.  A positive-area sector supplies $O(L^2)$ driver-disjoint pairs.  Their squared responses add to the scale-resolved bracket lower bound \eqref{eq:hessian-lower}.}
-\label{fig:forcing-geometry}
-\end{figure}
+% \begin{figure}[!ht]
+% \centering
+% \resizebox{0.78\linewidth}{!}{\input{figures/forcing_annulus_geometry_tikz.tex}}
+% \caption{Nearly cancelling forced wavevectors $p$ and $q$ produce an unforced output $m=p+q$.  A positive-area sector supplies $O(L^2)$ driver-disjoint pairs.  Their squared responses add to the scale-resolved bracket lower bound \eqref{eq:hessian-lower}.}
+% \label{fig:forcing-geometry}
+% \end{figure}
 
 \section{A downward triad atlas}\label{sec:atlas}
 
