@@ -1,6 +1,6 @@
 %% BioMed_Central_Bib_Style_v1.01
 
-\begin{thebibliography}{21}
+\begin{thebibliography}{31}
 % BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
 \ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
 \ifx \binits  \undefined \def \binits#1{#1}\fi
@@ -133,6 +133,40 @@
 \endbibitem
 
 %%% 7
+\bibitem[\protect\citeauthoryear{Boffetta and Ecke}{2012}]{BoffettaEcke2012}
+\begin{barticle}
+\bauthor{\bsnm{Boffetta}, \binits{G.}},
+\bauthor{\bsnm{Ecke}, \binits{R.E.}}:
+\batitle{Two-dimensional turbulence}.
+\bjtitle{Annual Review of Fluid Mechanics}
+\bvolume{44},
+\bfpage{427}--\blpage{451}
+(\byear{2012})
+\doiurl{10.1146/annurev-fluid-120710-101240}
+\end{barticle}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Seshasayanan
+  et~al.}{2023}]{SeshasayananEtAl2023}
+\begin{barticle}
+\bauthor{\bsnm{Seshasayanan}, \binits{K.}},
+\bauthor{\bsnm{Eswaran}, \binits{K.S.}},
+\bauthor{\bsnm{Maji}, \binits{M.}},
+\bauthor{\bsnm{Ghosh}, \binits{S.}},
+\bauthor{\bsnm{Shukla}, \binits{V.}}:
+\batitle{Equivalence of nonequilibrium ensembles: Two-dimensional turbulence
+  with a dual cascade}.
+\bjtitle{Physical Review E}
+\bvolume{108},
+\bfpage{015102}
+(\byear{2023})
+\doiurl{10.1103/PhysRevE.108.015102}
+{\href{https://arxiv.org/abs/2112.12215}{{arXiv:2112.12215}}}
+\end{barticle}
+\endbibitem
+
+%%% 9
 \bibitem[\protect\citeauthoryear{Wang et~al.}{2023}]{WangSesterhennMuller2023}
 \begin{barticle}
 \bauthor{\bsnm{Wang}, \binits{J.}},
@@ -149,7 +183,7 @@
 \end{barticle}
 \endbibitem
 
-%%% 8
+%%% 10
 \bibitem[\protect\citeauthoryear{van Kan et~al.}{2022}]{VanKanEtAl2022}
 \begin{barticle}
 \bauthor{\bsnm{Kan}, \binits{A.}},
@@ -167,18 +201,53 @@
 \end{barticle}
 \endbibitem
 
-%%% 9
-\bibitem[\protect\citeauthoryear{Benavides and
-  Bustamante}{2026}]{BenavidesBustamante2026}
-\begin{botherref}
-\oauthor{\bsnm{Benavides}, \binits{S.J.}},
-\oauthor{\bsnm{Bustamante}, \binits{M.D.}}:
-Triad Phase Dynamics Determine Cascade Direction in Two-Dimensional Turbulence
-(2026)
-\end{botherref}
+%%% 11
+\bibitem[\protect\citeauthoryear{Meunier and Gallet}{2025}]{MeunierGallet2025}
+\begin{barticle}
+\bauthor{\bsnm{Meunier}, \binits{J.}},
+\bauthor{\bsnm{Gallet}, \binits{B.}}:
+\batitle{Effective transport by 2d turbulence: Vortex-gas theory vs.
+  scale-invariant inverse cascade}.
+\bjtitle{Physical Review Letters}
+\bvolume{134},
+\bfpage{074101}
+(\byear{2025})
+\doiurl{10.1103/PhysRevLett.134.074101}
+{\href{https://arxiv.org/abs/2412.17431}{{arXiv:2412.17431}}}
+\end{barticle}
 \endbibitem
 
-%%% 10
+%%% 12
+\bibitem[\protect\citeauthoryear{Carbone and
+  Servidio}{2026}]{CarboneServidio2026}
+\begin{barticle}
+\bauthor{\bsnm{Carbone}, \binits{F.}},
+\bauthor{\bsnm{Servidio}, \binits{S.}}:
+\batitle{Exploring two dimensional turbulent properties in anisotropic and
+  disordered fourier space: Insights into inverse cascades and universal
+  superdiffusion from randomly sampled triadic interaction}.
+\bjtitle{Physical Review Fluids}
+(\byear{2026})
+\doiurl{10.1103/sypq-3gkl} .
+\bcomment{Accepted 14 July 2026}
+\end{barticle}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Benavides and
+  Bustamante}{2026}]{BenavidesBustamante2026}
+\begin{barticle}
+\bauthor{\bsnm{Benavides}, \binits{S.J.}},
+\bauthor{\bsnm{Bustamante}, \binits{M.D.}}:
+\batitle{Triad phase dynamics determine cascade direction in two-dimensional
+  turbulence}.
+\bjtitle{arXiv preprint arXiv:2605.03049}
+(\byear{2026})
+\doiurl{10.48550/arXiv.2605.03049}
+\end{barticle}
+\endbibitem
+
+%%% 14
 \bibitem[\protect\citeauthoryear{Eyink}{1996}]{Eyink1996}
 \begin{barticle}
 \bauthor{\bsnm{Eyink}, \binits{G.L.}}:
@@ -192,7 +261,7 @@ Triad Phase Dynamics Determine Cascade Direction in Two-Dimensional Turbulence
 \end{barticle}
 \endbibitem
 
-%%% 11
+%%% 15
 \bibitem[\protect\citeauthoryear{Bernard}{1999}]{Bernard1999}
 \begin{barticle}
 \bauthor{\bsnm{Bernard}, \binits{D.}}:
@@ -206,7 +275,7 @@ Triad Phase Dynamics Determine Cascade Direction in Two-Dimensional Turbulence
 \end{barticle}
 \endbibitem
 
-%%% 12
+%%% 16
 \bibitem[\protect\citeauthoryear{Bedrossian et~al.}{2020}]{BedrossianEtAl2020}
 \begin{barticle}
 \bauthor{\bsnm{Bedrossian}, \binits{J.}},
@@ -224,12 +293,12 @@ Triad Phase Dynamics Determine Cascade Direction in Two-Dimensional Turbulence
 \end{barticle}
 \endbibitem
 
-%%% 13
+%%% 17
 \bibitem[\protect\citeauthoryear{Dudley}{2024}]{Dudley2024}
 \begin{barticle}
 \bauthor{\bsnm{Dudley}, \binits{E.}}:
 \batitle{Necessary and sufficient conditions for kolmogorov's flux laws on
-  $\mathbb t^2$ and $\mathbb t^3$}.
+  {$\mathbb{T}^2$} and {$\mathbb{T}^3$}}.
 \bjtitle{Nonlinearity}
 \bvolume{37}(\bissue{9}),
 \bfpage{095005}
@@ -238,7 +307,23 @@ Triad Phase Dynamics Determine Cascade Direction in Two-Dimensional Turbulence
 \end{barticle}
 \endbibitem
 
-%%% 14
+%%% 18
+\bibitem[\protect\citeauthoryear{Chow and Pakzad}{2022}]{ChowPakzad2022}
+\begin{barticle}
+\bauthor{\bsnm{Chow}, \binits{Y.T.}},
+\bauthor{\bsnm{Pakzad}, \binits{A.}}:
+\batitle{On the zeroth law of turbulence for the stochastically forced
+  navier--stokes equations}.
+\bjtitle{Discrete and Continuous Dynamical Systems -- B}
+\bvolume{27}(\bissue{9}),
+\bfpage{5181}--\blpage{5203}
+(\byear{2022})
+\doiurl{10.3934/dcdsb.2021270}
+{\href{https://arxiv.org/abs/2004.08655}{{arXiv:2004.08655}}}
+\end{barticle}
+\endbibitem
+
+%%% 19
 \bibitem[\protect\citeauthoryear{Kumar and Pakzad}{2025}]{KumarPakzad2025}
 \begin{barticle}
 \bauthor{\bsnm{Kumar}, \binits{A.}},
@@ -253,7 +338,36 @@ Triad Phase Dynamics Determine Cascade Direction in Two-Dimensional Turbulence
 \end{barticle}
 \endbibitem
 
-%%% 15
+%%% 20
+\bibitem[\protect\citeauthoryear{Liu et~al.}{2026}]{LiuLuWang2026}
+\begin{barticle}
+\bauthor{\bsnm{Liu}, \binits{R.}},
+\bauthor{\bsnm{Lu}, \binits{K.}},
+\bauthor{\bsnm{Wang}, \binits{Z.}}:
+\batitle{Mixed third-order flux laws for dual cascade in the stochastic {SQG}
+  equation}.
+\bjtitle{arXiv preprint arXiv:2606.26788}
+(\byear{2026})
+\doiurl{10.48550/arXiv.2606.26788}
+\end{barticle}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{E and Shu}{1993}]{EShu1993}
+\begin{barticle}
+\bauthor{\bsnm{E}, \binits{W.}},
+\bauthor{\bsnm{Shu}, \binits{C.-W.}}:
+\batitle{Effective equations and the inverse cascade theory for kolmogorov
+  flows}.
+\bjtitle{Physics of Fluids A}
+\bvolume{5}(\bissue{4}),
+\bfpage{998}--\blpage{1010}
+(\byear{1993})
+\doiurl{10.1063/1.858644}
+\end{barticle}
+\endbibitem
+
+%%% 22
 \bibitem[\protect\citeauthoryear{Kuksin}{2008}]{Kuksin2008}
 \begin{barticle}
 \bauthor{\bsnm{Kuksin}, \binits{S.B.}}:
@@ -267,7 +381,7 @@ Triad Phase Dynamics Determine Cascade Direction in Two-Dimensional Turbulence
 \end{barticle}
 \endbibitem
 
-%%% 16
+%%% 23
 \bibitem[\protect\citeauthoryear{Kuksin and
   Shirikyan}{2012}]{KuksinShirikyan2012}
 \begin{bbook}
@@ -283,7 +397,67 @@ vol. \bseriesno{194}.
 \end{bbook}
 \endbibitem
 
-%%% 17
+%%% 24
+\bibitem[\protect\citeauthoryear{Brze{\'z}niak and
+  Ferrari}{2026}]{BrzezniakFerrari2024}
+\begin{barticle}
+\bauthor{\bsnm{Brze{\'z}niak}, \binits{Z.}},
+\bauthor{\bsnm{Ferrari}, \binits{M.}}:
+\batitle{Inviscid limit of the stochastic hyperviscous navier--stokes equations
+  and invariant measures for the euler equations in {$\mathbb{R}^2$}}.
+\bjtitle{Nonlinearity}
+\bvolume{39}(\bissue{1}),
+\bfpage{015004}
+(\byear{2026})
+\doiurl{10.1088/1361-6544/ae2a9c}
+{\href{https://arxiv.org/abs/2409.17697}{{arXiv:2409.17697}}}
+\end{barticle}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Ferrari}{2025}]{Ferrari2024}
+\begin{barticle}
+\bauthor{\bsnm{Ferrari}, \binits{M.}}:
+\batitle{New a priori estimate for stochastic 2d navier--stokes equations with
+  applications to invariant measure}.
+\bjtitle{Annali di Matematica Pura ed Applicata}
+\bvolume{204}(\bissue{3}),
+\bfpage{1019}--\blpage{1051}
+(\byear{2025})
+\doiurl{10.1007/s10231-024-01517-0}
+{\href{https://arxiv.org/abs/2401.17248}{{arXiv:2401.17248}}}
+\end{barticle}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Hairer and Zhao}{2025}]{HairerZhao2025}
+\begin{barticle}
+\bauthor{\bsnm{Hairer}, \binits{M.}},
+\bauthor{\bsnm{Zhao}, \binits{W.}}:
+\batitle{Ergodicity of 2d singular stochastic navier--stokes equations}.
+\bjtitle{Probability and Mathematical Physics}
+\bvolume{6}(\bissue{3}),
+\bfpage{777}--\blpage{818}
+(\byear{2025})
+\doiurl{10.2140/pmp.2025.6.777}
+{\href{https://arxiv.org/abs/2411.03482}{{arXiv:2411.03482}}}
+\end{barticle}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{Coe et~al.}{2025}]{CoeHairerTolomeo2025}
+\begin{barticle}
+\bauthor{\bsnm{Coe}, \binits{J.}},
+\bauthor{\bsnm{Hairer}, \binits{M.}},
+\bauthor{\bsnm{Tolomeo}, \binits{L.}}:
+\batitle{Quasi-gaussianity of the 2d stochastic navier--stokes equations}.
+\bjtitle{arXiv preprint arXiv:2510.13460}
+(\byear{2025})
+\doiurl{10.48550/arXiv.2510.13460}
+\end{barticle}
+\endbibitem
+
+%%% 28
 \bibitem[\protect\citeauthoryear{Agrachev et~al.}{2007}]{AgrachevEtAl2007}
 \begin{barticle}
 \bauthor{\bsnm{Agrachev}, \binits{A.A.}},
@@ -302,7 +476,7 @@ vol. \bseriesno{194}.
 \end{barticle}
 \endbibitem
 
-%%% 18
+%%% 29
 \bibitem[\protect\citeauthoryear{Hairer and
   Mattingly}{2006}]{HairerMattingly2006}
 \begin{barticle}
@@ -318,7 +492,7 @@ vol. \bseriesno{194}.
 \end{barticle}
 \endbibitem
 
-%%% 19
+%%% 30
 \bibitem[\protect\citeauthoryear{Mattingly and
   Pardoux}{2006}]{MattinglyPardoux2006}
 \begin{barticle}
@@ -334,7 +508,7 @@ vol. \bseriesno{194}.
 \end{barticle}
 \endbibitem
 
-%%% 20
+%%% 31
 \bibitem[\protect\citeauthoryear{Bedrossian and
   Punshon-Smith}{2024}]{BedrossianPunshonSmith2024}
 \begin{barticle}
@@ -347,17 +521,6 @@ vol. \bseriesno{194}.
 (\byear{2024})
 \doiurl{10.1007/s00220-024-04949-0}
 \end{barticle}
-\endbibitem
-
-%%% 21
-\bibitem[\protect\citeauthoryear{Coe et~al.}{2025}]{CoeHairerTolomeo2025}
-\begin{botherref}
-\oauthor{\bsnm{Coe}, \binits{J.}},
-\oauthor{\bsnm{Hairer}, \binits{M.}},
-\oauthor{\bsnm{Tolomeo}, \binits{L.}}:
-Quasi-Gaussianity of the 2D Stochastic Navier--Stokes Equations
-(2025)
-\end{botherref}
 \endbibitem
 
 \end{thebibliography}
