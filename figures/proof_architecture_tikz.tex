@@ -17,29 +17,29 @@
   flow/.style={-{Latex[length=1.8mm]},line width=0.65pt,draw=black!65}
 ]
 
-\node[input,fill=green!10] (geometry) at (2.30,3.20) {
+\node[input,fill=green!10] (geometry) at (2.30,4.05) {
   \textbf{Forced-pair geometry}\\[-1pt]
   Aggregate lower-band response
 };
 
-\node[input,fill=blue!8] (costs) at (7.45,3.20) {
+\node[input,fill=blue!8] (costs) at (7.45,4.05) {
   \textbf{Moment and drift bounds}\\[-1pt]
-  Uniform control of propagation costs
+  \mbox{Uniform propagation control}
 };
 
-\node[stage,fill=gray!9] (propagation) at (4.875,1.75) {
+\node[stage,fill=gray!9] (propagation) at (4.875,2.15) {
   \textbf{Bandwise stationary}\\[-1pt]
   \textbf{observability}\\[-1pt]
   Bracket response yields a band-variance bound
 };
 
-\node[stage,fill=orange!11] (flux) at (4.875,0.35) {
+\node[stage,fill=orange!11] (flux) at (4.875,0.20) {
   \textbf{Exact subforcing balance}\\[-1pt]
   Band variance yields a flux lower bound
 };
 
-\draw[flow] (geometry.south) -- (propagation.north west);
-\draw[flow] (costs.south) -- (propagation.north east);
+\draw[flow] (geometry.south) -- (geometry.south |- propagation.north);
+\draw[flow] (costs.south) -- (costs.south |- propagation.north);
 \draw[flow] (propagation.south) -- (flux.north);
 
 \end{tikzpicture}

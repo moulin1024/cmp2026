@@ -1,0 +1,63 @@
+\begin{tikzpicture}[
+  x=1cm,
+  y=1cm,
+  every node/.style={font=\scriptsize},
+  axis/.style={-{Latex[length=1.7mm]},line width=0.55pt,draw=black!65},
+  tick/.style={line width=0.5pt,draw=black!60},
+  cutoff/.style={line width=0.6pt,draw=orange!75!black,densely dashed},
+  guide/.style={line width=0.5pt,draw=black!45,densely dotted}
+]
+
+% Regime I: the cutoff itself sets the effective output scale.
+\begin{scope}
+  \node[font=\scriptsize\bfseries] at (2.65,1.42)
+    {(a) $K\leq\delta L$: $R_{L,K}=K$};
+
+  \fill[gray!10] (0,-0.20) rectangle (1.70,0.20);
+  \fill[green!16,draw=green!55!black,line width=0.45pt]
+    (0.78,-0.27) rectangle (1.34,0.27);
+  \fill[blue!10,draw=blue!70!black,line width=0.45pt]
+    (4.05,-0.27) rectangle (5.00,0.27);
+
+  \draw[axis] (0,0) -- (5.38,0);
+  \draw[cutoff] (1.70,-0.48) -- (1.70,0.70);
+  \draw[guide] (3.00,-0.40) -- (3.00,0.48);
+  \draw[tick] (4.05,-0.09) -- (4.05,0.09);
+  \draw[tick] (5.00,-0.09) -- (5.00,0.09);
+
+  \node[green!45!black,above=2pt] at (1.06,0.27) {$\mathcal A_{R_{L,K}}$};
+  \node[blue!70!black,above=2pt] at (4.525,0.27) {$\mathcal F_L$};
+  \node[orange!75!black,above=1pt] at (1.70,0.70) {$K$};
+  \node[below=3pt] at (3.00,-0.40) {$\delta L$};
+  \node[below=3pt] at (4.05,-0.27) {$L$};
+  \node[below=3pt] at (5.00,-0.27) {$\Lambda L$};
+  \node[black!70,below=16pt] at (0.83,-0.20) {$|k|\leq K$};
+\end{scope}
+
+% Regime II: the forced-pair range sets the effective output scale.
+\begin{scope}[xshift=6.45cm]
+  \node[font=\scriptsize\bfseries] at (2.65,1.42)
+    {(b) $\delta L<K<L$: $R_{L,K}=\delta L$};
+
+  \fill[gray!10] (0,-0.20) rectangle (3.40,0.20);
+  \fill[green!16,draw=green!55!black,line width=0.45pt]
+    (0.78,-0.27) rectangle (1.34,0.27);
+  \fill[blue!10,draw=blue!70!black,line width=0.45pt]
+    (4.05,-0.27) rectangle (5.00,0.27);
+
+  \draw[axis] (0,0) -- (5.38,0);
+  \draw[guide] (1.70,-0.40) -- (1.70,0.48);
+  \draw[cutoff] (3.40,-0.48) -- (3.40,0.70);
+  \draw[tick] (4.05,-0.09) -- (4.05,0.09);
+  \draw[tick] (5.00,-0.09) -- (5.00,0.09);
+
+  \node[green!45!black,above=2pt] at (1.06,0.27) {$\mathcal A_{R_{L,K}}$};
+  \node[blue!70!black,above=2pt] at (4.525,0.27) {$\mathcal F_L$};
+  \node[below=3pt] at (1.70,-0.40) {$\delta L$};
+  \node[orange!75!black,above=1pt] at (3.40,0.70) {$K$};
+  \node[below=3pt] at (4.05,-0.27) {$L$};
+  \node[below=3pt] at (5.00,-0.27) {$\Lambda L$};
+  \node[black!70,below=16pt] at (2.55,-0.20) {$|k|\leq K$};
+\end{scope}
+
+\end{tikzpicture}
