@@ -783,9 +783,18 @@ normalization, and standard two-dimensional interpolation enter the proof.
 In particular, no unknown low-frequency quantity is used.
 
 \begin{proof}
-Since the noise is finite rank and spatially smooth, the stationary
-higher-Sobolev estimates
-\cite[Proposition 2.4.12]{KuksinShirikyan2012}
+Since the noise is finite rank and spatially smooth, the hypotheses of the
+stationary higher-Sobolev estimates are satisfied explicitly.  Indeed, in
+velocity variables the noise amplitudes and Stokes eigenvalues are
+$b_j^{(u)}=\sigma_j/\abs{j}$ and $\alpha_j=\abs{j}^2$, respectively, so for
+every integer $r\geq1$,
+\begin{equation}\label{eq:velocity-noise-sobolev-sum}
+\mathfrak B_r^{(u)}
+=\sum_{j\in\mathcal D_L}\alpha_j^r\bigl(b_j^{(u)}\bigr)^2
+=\sum_{j\in\mathcal D_L}\abs{j}^{2r-2}\sigma_j^2<\infty.
+\end{equation}
+The deterministic body force is zero.  Hence
+\cite[Proposition 2.4.12 and Exercise 2.5.8]{KuksinShirikyan2012}
 give, for each fixed $L$ and $\nu_L>0$, finite moments of every polynomial
 Sobolev observable used below.  We use these qualitative bounds only to
 remove smooth localizations; their constants do not enter any of the uniform
@@ -1514,6 +1523,13 @@ V=L^2_0(\T^2)
 \subset\mathcal H=\dot H^{-1}(\T^2)
 \subset V^\ast=\dot H^{-2}(\T^2),
 \end{equation}
+where the duality is the one transported from the velocity formulation by
+curl--Biot--Savart; explicitly,
+\begin{equation}\label{eq:transported-duality}
+\langle f,v\rangle_{V^\ast,V}
+=\langle A^{-1}f,v\rangle_{L^2},
+\qquad f\in\dot H^{-2},\quad v\in L^2_0.
+\end{equation}
 and
 \begin{equation}\label{eq:solution-regularity}
 \omega\in C([0,T];\mathcal H)\cap L^2(0,T;V)
@@ -1524,8 +1540,17 @@ while
 b_L(\omega)\in L^2(0,T;V^\ast)
 \qquad\text{almost surely}.
 \end{equation}
-Thus the full vorticity solution satisfies Condition~7.7.4 of
-\cite{KuksinShirikyan2012} for the triple \eqref{eq:gelfand-triple}.
+The drift $b_L(\omega_t)$ is progressively measurable.  Moreover, the
+diffusion vectors belong to $\mathcal H$ and, by finite-rank forcing and
+\eqref{eq:energy-injection},
+\begin{equation}\label{eq:condition-7-18-check}
+\sum_{j\in\mathcal D_L}\norm{\xi_j}_{\mathcal H}^2
+=\sum_{j\in\mathcal D_L}\frac{\sigma_j^2}{\abs{j}^2}
+=2\varepsilon_0<\infty.
+\end{equation}
+Thus all parts of Condition~7.7.4 of
+\cite{KuksinShirikyan2012} are satisfied for the triple
+\eqref{eq:gelfand-triple}.
 
 Let $B_{m,\theta}$ denote the symmetric bilinear form obtained by polarizing
 $N_{m,\theta}$. Lemma~\ref{lem:fixed-output} gives
@@ -1557,7 +1582,16 @@ against the smooth Fourier basis function defining $h$ gives
 h_t-h_0=\int_0^tY_s\,\dd s,
 \end{equation}
 because the output plane is disjoint from the forcing.  The variational
-It\^o formula gives
+It\^o formula of Theorem~7.7.5 first gives the identity below with $t$
+replaced throughout by $t\wedge\tau_n$, where
+$\tau_n=\inf\{t\geq0:\norm{\omega_t}_{\mathcal H}>n\}$.  The stationary
+$L^2$ bounds recorded in \eqref{eq:observable-L2-list} below imply
+\begin{equation}\label{eq:corollary-7-7-6-check}
+\sum_j\E\int_0^T\abs{DN_{m,\theta}(\omega_s)[\xi_j]}^2\,\dd s
+=T\sum_j\norm{g_j}_{L^2(\mu_L)}^2<\infty.
+\end{equation}
+Consequently, \cite[Corollary 7.7.6]{KuksinShirikyan2012} permits
+$n\to\infty$ and yields the unstopped identity
 \begin{align}
 N_{m,\theta}(\omega_t)-N_{m,\theta}(\omega_0)
 ={}&\int_0^t\left(
@@ -1598,8 +1632,9 @@ h,Y,J^{(0)}\in L^2(\mu_L),
 \qquad
 \sum_j\norm{a_j}_{L^2(\mu_L)}^2<\infty.
 \end{equation}
-These bounds remove the stopping in \eqref{eq:variational-N-identity}; see
-also \cite[Corollary 7.7.6]{KuksinShirikyan2012}.  For completeness, the
+These are precisely the integrability bounds used in
+\eqref{eq:corollary-7-7-6-check} to pass from the stopped variational formula
+to \eqref{eq:variational-N-identity}.  For completeness, the
 three stationary identities can be recovered without placing the
 unbounded polynomials in a generator domain.  Choose a smooth odd saturated
 function $\rho$ such that $\rho(r)=r$ for $\abs r\leq1$, $\rho$ is constant
