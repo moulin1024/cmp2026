@@ -1,0 +1,363 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{21}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Fj{\o}rtoft}{1953}]{Fjortoft1953}
+\begin{barticle}
+\bauthor{\bsnm{Fj{\o}rtoft}, \binits{R.}}:
+\batitle{On the changes in the spectral distribution of kinetic energy for
+  two-dimensional, nondivergent flow}.
+\bjtitle{Tellus}
+\bvolume{5},
+\bfpage{225}--\blpage{230}
+(\byear{1953})
+\doiurl{10.1111/j.2153-3490.1953.tb01051.x}
+\end{barticle}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Kraichnan}{1967}]{Kraichnan1967}
+\begin{barticle}
+\bauthor{\bsnm{Kraichnan}, \binits{R.H.}}:
+\batitle{Inertial ranges in two-dimensional turbulence}.
+\bjtitle{Physics of Fluids}
+\bvolume{10}(\bissue{7}),
+\bfpage{1417}--\blpage{1423}
+(\byear{1967})
+\doiurl{10.1063/1.1762301}
+\end{barticle}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Leith}{1968}]{Leith1968}
+\begin{barticle}
+\bauthor{\bsnm{Leith}, \binits{C.E.}}:
+\batitle{Diffusion approximation for two-dimensional turbulence}.
+\bjtitle{Physics of Fluids}
+\bvolume{11},
+\bfpage{671}--\blpage{672}
+(\byear{1968})
+\doiurl{10.1063/1.1691968}
+\end{barticle}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Batchelor}{1969}]{Batchelor1969}
+\begin{barticle}
+\bauthor{\bsnm{Batchelor}, \binits{G.K.}}:
+\batitle{Computation of the energy spectrum in homogeneous two-dimensional
+  turbulence}.
+\bjtitle{Physics of Fluids}
+\bvolume{12},
+\bfpage{233}--\blpage{239}
+(\byear{1969})
+\doiurl{10.1063/1.1692443}
+\end{barticle}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Boffetta and
+  Musacchio}{2010}]{BoffettaMusacchio2010}
+\begin{barticle}
+\bauthor{\bsnm{Boffetta}, \binits{G.}},
+\bauthor{\bsnm{Musacchio}, \binits{S.}}:
+\batitle{Evidence for the double cascade scenario in two-dimensional
+  turbulence}.
+\bjtitle{Physical Review E}
+\bvolume{82},
+\bfpage{016307}
+(\byear{2010})
+\doiurl{10.1103/PhysRevE.82.016307}
+\end{barticle}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Baker et~al.}{2023}]{BakerEtAl2023}
+\begin{barticle}
+\bauthor{\bsnm{Baker}, \binits{C.}},
+\bauthor{\bsnm{Moulton}, \binits{M.}},
+\bauthor{\bsnm{Chickadel}, \binits{C.C.}},
+\bauthor{\bsnm{Nuss}, \binits{E.}},
+\bauthor{\bsnm{Palmsten}, \binits{M.L.}},
+\bauthor{\bsnm{Brodie}, \binits{K.L.}}:
+\batitle{Two-dimensional inverse energy cascade in a laboratory surf zone for
+  varying wave directional spread}.
+\bjtitle{Physics of Fluids}
+\bvolume{35},
+\bfpage{125140}
+(\byear{2023})
+\doiurl{10.1063/5.0169895}
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2023}]{WangSesterhennMuller2023}
+\begin{barticle}
+\bauthor{\bsnm{Wang}, \binits{J.}},
+\bauthor{\bsnm{Sesterhenn}, \binits{J.}},
+\bauthor{\bsnm{M{\"u}ller}, \binits{W.-C.}}:
+\batitle{Coherent structure detection and the inverse cascade mechanism in
+  two-dimensional navier--stokes turbulence}.
+\bjtitle{Journal of Fluid Mechanics}
+\bvolume{963},
+\bfpage{28}
+(\byear{2023})
+\doiurl{10.1017/jfm.2023.313}
+{\href{https://arxiv.org/abs/2203.11336}{{arXiv:2203.11336}}}
+\end{barticle}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{van Kan et~al.}{2022}]{VanKanEtAl2022}
+\begin{barticle}
+\bauthor{\bsnm{Kan}, \binits{A.}},
+\bauthor{\bsnm{Favier}, \binits{B.}},
+\bauthor{\bsnm{Julien}, \binits{K.}},
+\bauthor{\bsnm{Knobloch}, \binits{E.}}:
+\batitle{Spontaneous suppression of inverse energy cascade in
+  instability-driven 2-d turbulence}.
+\bjtitle{Journal of Fluid Mechanics}
+\bvolume{952},
+\bfpage{4}
+(\byear{2022})
+\doiurl{10.1017/jfm.2022.935}
+{\href{https://arxiv.org/abs/2206.12355}{{arXiv:2206.12355}}}
+\end{barticle}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Benavides and
+  Bustamante}{2026}]{BenavidesBustamante2026}
+\begin{botherref}
+\oauthor{\bsnm{Benavides}, \binits{S.J.}},
+\oauthor{\bsnm{Bustamante}, \binits{M.D.}}:
+Triad Phase Dynamics Determine Cascade Direction in Two-Dimensional Turbulence
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Eyink}{1996}]{Eyink1996}
+\begin{barticle}
+\bauthor{\bsnm{Eyink}, \binits{G.L.}}:
+\batitle{Exact results on stationary turbulence in 2d: Consequences of
+  vorticity conservation}.
+\bjtitle{Physica D}
+\bvolume{91},
+\bfpage{97}--\blpage{142}
+(\byear{1996})
+\doiurl{10.1016/0167-2789(95)00250-2}
+\end{barticle}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Bernard}{1999}]{Bernard1999}
+\begin{barticle}
+\bauthor{\bsnm{Bernard}, \binits{D.}}:
+\batitle{Three-point velocity correlation functions in two-dimensional forced
+  turbulence}.
+\bjtitle{Physical Review E}
+\bvolume{60},
+\bfpage{6184}--\blpage{6187}
+(\byear{1999})
+\doiurl{10.1103/PhysRevE.60.6184}
+\end{barticle}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Bedrossian et~al.}{2020}]{BedrossianEtAl2020}
+\begin{barticle}
+\bauthor{\bsnm{Bedrossian}, \binits{J.}},
+\bauthor{\bsnm{Coti~Zelati}, \binits{M.}},
+\bauthor{\bsnm{Punshon-Smith}, \binits{S.}},
+\bauthor{\bsnm{Weber}, \binits{F.}}:
+\batitle{Sufficient conditions for dual cascade flux laws in the stochastic 2d
+  navier--stokes equations}.
+\bjtitle{Archive for Rational Mechanics and Analysis}
+\bvolume{237},
+\bfpage{103}--\blpage{145}
+(\byear{2020})
+\doiurl{10.1007/s00205-020-01503-9}
+{\href{https://arxiv.org/abs/1905.03299}{{arXiv:1905.03299}}}
+\end{barticle}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Dudley}{2024}]{Dudley2024}
+\begin{barticle}
+\bauthor{\bsnm{Dudley}, \binits{E.}}:
+\batitle{Necessary and sufficient conditions for kolmogorov's flux laws on
+  $\mathbb t^2$ and $\mathbb t^3$}.
+\bjtitle{Nonlinearity}
+\bvolume{37}(\bissue{9}),
+\bfpage{095005}
+(\byear{2024})
+{\href{https://arxiv.org/abs/2305.05717}{{arXiv:2305.05717}}}
+\end{barticle}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Kumar and Pakzad}{2025}]{KumarPakzad2025}
+\begin{barticle}
+\bauthor{\bsnm{Kumar}, \binits{A.}},
+\bauthor{\bsnm{Pakzad}, \binits{A.}}:
+\batitle{Statistical estimates for 2d stochastic navier--stokes equations}.
+\bjtitle{Journal of Statistical Physics}
+\bvolume{192}(\bissue{10}),
+\bfpage{144}
+(\byear{2025})
+\doiurl{10.1007/s10955-025-03526-6}
+{\href{https://arxiv.org/abs/2501.18213}{{arXiv:2501.18213}}}
+\end{barticle}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Kuksin}{2008}]{Kuksin2008}
+\begin{barticle}
+\bauthor{\bsnm{Kuksin}, \binits{S.B.}}:
+\batitle{On distribution of energy and vorticity for solutions of 2d
+  navier--stokes equation with small viscosity}.
+\bjtitle{Communications in Mathematical Physics}
+\bvolume{284}(\bissue{2}),
+\bfpage{407}--\blpage{424}
+(\byear{2008})
+\doiurl{10.1007/s00220-008-0577-3}
+\end{barticle}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Kuksin and
+  Shirikyan}{2012}]{KuksinShirikyan2012}
+\begin{bbook}
+\bauthor{\bsnm{Kuksin}, \binits{S.}},
+\bauthor{\bsnm{Shirikyan}, \binits{A.}}:
+\bbtitle{Mathematics of Two-Dimensional Turbulence}.
+\bsertitle{Cambridge Tracts in Mathematics},
+vol. \bseriesno{194}.
+\bpublisher{Cambridge University Press},
+\blocation{Cambridge}
+(\byear{2012}).
+\doiurl{10.1017/CBO9781139137119}
+\end{bbook}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Agrachev et~al.}{2007}]{AgrachevEtAl2007}
+\begin{barticle}
+\bauthor{\bsnm{Agrachev}, \binits{A.A.}},
+\bauthor{\bsnm{Kuksin}, \binits{S.}},
+\bauthor{\bsnm{Sarychev}, \binits{A.V.}},
+\bauthor{\bsnm{Shirikyan}, \binits{A.}}:
+\batitle{On finite-dimensional projections of distributions for solutions of
+  randomly forced 2d navier--stokes equations}.
+\bjtitle{Annales de l'Institut Henri Poincar\'e, Probabilit\'es et
+  Statistiques}
+\bvolume{43}(\bissue{4}),
+\bfpage{399}--\blpage{415}
+(\byear{2007})
+\doiurl{10.1016/j.anihpb.2006.06.001}
+{\href{https://arxiv.org/abs/math/0603295}{{arXiv:math/0603295}}}
+\end{barticle}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Hairer and
+  Mattingly}{2006}]{HairerMattingly2006}
+\begin{barticle}
+\bauthor{\bsnm{Hairer}, \binits{M.}},
+\bauthor{\bsnm{Mattingly}, \binits{J.C.}}:
+\batitle{Ergodicity of the 2d navier--stokes equations with degenerate
+  stochastic forcing}.
+\bjtitle{Annals of Mathematics}
+\bvolume{164}(\bissue{3}),
+\bfpage{993}--\blpage{1032}
+(\byear{2006})
+\doiurl{10.4007/annals.2006.164.993}
+\end{barticle}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Mattingly and
+  Pardoux}{2006}]{MattinglyPardoux2006}
+\begin{barticle}
+\bauthor{\bsnm{Mattingly}, \binits{J.C.}},
+\bauthor{\bsnm{Pardoux}, \binits{{\'E}.}}:
+\batitle{Malliavin calculus for the stochastic 2d navier--stokes equation}.
+\bjtitle{Communications on Pure and Applied Mathematics}
+\bvolume{59}(\bissue{12}),
+\bfpage{1742}--\blpage{1790}
+(\byear{2006})
+\doiurl{10.1002/cpa.20136}
+{\href{https://arxiv.org/abs/math/0407215}{{arXiv:math/0407215}}}
+\end{barticle}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Bedrossian and
+  Punshon-Smith}{2024}]{BedrossianPunshonSmith2024}
+\begin{barticle}
+\bauthor{\bsnm{Bedrossian}, \binits{J.}},
+\bauthor{\bsnm{Punshon-Smith}, \binits{S.}}:
+\batitle{Chaos in stochastic 2d galerkin--navier--stokes}.
+\bjtitle{Communications in Mathematical Physics}
+\bvolume{405},
+\bfpage{107}
+(\byear{2024})
+\doiurl{10.1007/s00220-024-04949-0}
+\end{barticle}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Coe et~al.}{2025}]{CoeHairerTolomeo2025}
+\begin{botherref}
+\oauthor{\bsnm{Coe}, \binits{J.}},
+\oauthor{\bsnm{Hairer}, \binits{M.}},
+\oauthor{\bsnm{Tolomeo}, \binits{L.}}:
+Quasi-Gaussianity of the 2D Stochastic Navier--Stokes Equations
+(2025)
+\end{botherref}
+\endbibitem
+
+\end{thebibliography}

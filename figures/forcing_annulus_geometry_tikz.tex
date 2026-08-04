@@ -1,0 +1,72 @@
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  >=Latex,
+  every node/.style={font=\footnotesize}
+]
+
+% (a) A lower output band separated from the forcing annulus.
+\begin{scope}
+  \node[anchor=west,font=\small\bfseries] at (0,1.75) {(a)};
+  \node at (3.05,1.42) {spectral radius (log scale)};
+  \draw[-{Latex[length=1.8mm]},gray!75] (0.35,0) -- (6.05,0);
+
+  \filldraw[fill=green!18,draw=green!50!black,line width=0.6pt]
+    (1.25,-0.11) rectangle (2.38,0.11);
+  \node[green!45!black,above=7pt] at (1.82,0.11)
+    {outputs $|m|\asymp K$};
+
+  \filldraw[fill=blue!12,draw=blue!55!black,line width=0.6pt]
+    (4.75,-0.13) rectangle (5.70,0.13);
+  \node[above=15pt] at (5.22,0.13)
+    {$\mathcal F_L:\ L\leq|\xi|\leq\Lambda L$};
+
+  \draw[<->,line width=0.6pt] (2.38,-0.70) -- (4.75,-0.70)
+    node[midway,below=2pt] {$K\ll L$};
+\end{scope}
+
+% (b) Geometry of nearly cancelling forced pairs.
+\begin{scope}[xshift=8.55cm]
+  \coordinate (O) at (0,0);
+  \coordinate (M) at (0.46,0.22);
+  \coordinate (P) at (124:1.43);
+  \coordinate (Q) at ($(M)-(P)$);
+
+  \node[anchor=west,font=\small\bfseries] at (-2.00,1.75) {(b)};
+
+  \path[fill=blue!8,even odd rule]
+    (O) circle (1.80) (O) circle (1.12);
+  \draw[blue!50!black,line width=0.65pt] (O) circle (1.80);
+  \draw[blue!50!black,line width=0.65pt] (O) circle (1.12);
+  \node[blue!55!black] at (0,1.53) {$\mathcal F_L$};
+
+  \path[fill=green!20,draw=green!50!black,line width=0.55pt]
+    (115:1.25) arc (115:140:1.25)
+    -- (140:1.58) arc (140:115:1.58) -- cycle;
+
+  \foreach \ang/\rad in {
+    118/1.31,123/1.44,128/1.32,134/1.47,138/1.36
+  }{
+    \coordinate (Ptmp) at (\ang:\rad);
+    \fill[green!55!black] (Ptmp) circle (0.9pt);
+  }
+
+  \node[green!45!black,anchor=east] (sectorlabel)
+    at (-1.43,1.48) {$\mathcal S_L$};
+  \draw[green!45!black,line width=0.45pt]
+    (sectorlabel.south east) -- (132:1.48);
+
+  \draw[-{Latex[length=1.7mm]},green!45!black,line width=0.8pt]
+    (O) -- (P) node[pos=0.62,below left] {$p$};
+  \draw[-{Latex[length=1.7mm]},orange!75!black,line width=0.8pt]
+    (P) -- (M) node[midway,above right] {$q$};
+  \draw[densely dashed,orange!75!black,line width=0.55pt]
+    (O) -- (Q);
+  \filldraw[fill=white,draw=orange!75!black,line width=0.6pt]
+    (Q) circle (1.5pt);
+  \draw[-{Latex[length=1.7mm]},red!70!black,line width=1.0pt]
+    (O) -- (M) node[above right=1pt] {$m=p+q$};
+  \fill[black] (O) circle (1.1pt);
+\end{scope}
+
+\end{tikzpicture}

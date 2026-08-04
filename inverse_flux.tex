@@ -1,0 +1,1688 @@
+% Springer Nature LaTeX template, version 3.1 (December 2024)
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{float}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage[switch,mathlines]{lineno}
+\hypersetup{hypertexnames=false}
+
+\renewcommand\linenumberfont{\normalfont\tiny\sffamily\color{gray}}
+\setlength{\linenumbersep}{12pt}
+\modulolinenumbers[5]
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}[theorem]{Definition}
+
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spanop}{span}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Lower Bounds for Inverse Energy Flux]{Polynomial Lower Bounds for Inverse Energy Flux\\
+in Two-Dimensional Navier--Stokes Equations}
+
+\author*[1]{\fnm{Mou} \sur{Lin}}\email{mou.lin@mpcdf.mpg.de}
+\affil*[1]{\orgname{Max Planck Computing and Data Facility},
+\orgaddress{\street{Gie{\ss}enbachstra{\ss}e 2}, \city{Garching},
+\postcode{85748}, \country{Germany}}}
+
+\abstract{We prove scale-resolved polynomial lower bounds on the mean inverse energy flux for stationary solutions of the two-dimensional stochastic Navier--Stokes equations. The flow is posed on a fixed torus and driven by additive noise in a high-wavenumber annulus with fixed total energy injection. The estimate is nonasymptotic in the viscosity and improves by an explicit positive power of the cutoff wavenumber throughout the subforcing range; it therefore applies, in particular, to algebraically growing Reynolds numbers and algebraically separated cutoffs. The proof is carried out directly for the full stochastic equation. Nearly cancelling pairs of forced modes generate an aggregate second-order bracket across an unforced output band, and a vector-valued stationary observability inequality converts this bracket into a quantitative band variance. The exact spectral balance then turns this variance estimate into a lower bound on inverse flux. A second consequence of the energy and enstrophy balances excludes dissipation solely above the forcing annulus. We also construct a uniformly nondegenerate, logarithmic-depth atlas of triad relations leading from intermediate to lower wavenumbers. These results separate direct creation of low-frequency activity and global spectral evacuation from the signed dynamical propagation still required for a constant-flux inverse cascade.}
+
+\keywords{two-dimensional turbulence, inverse energy flux, stochastic Navier--Stokes equations, stationary measures, spectral energy transfer}
+
+\pacs[MSC Classification]{35Q30, 60H15, 76F55, 76M35}
+
+\maketitle
+\linenumbers
+
+\section{Introduction}\label{sec:introduction}
+
+A central question in turbulence is how energy injected by forcing at one spatial scale is redistributed through nonlinear interactions and shapes flow structures far from the injection scale. Two-dimensional turbulence offers a particularly transparent setting for this question. Unlike three-dimensional turbulence, it exhibits a characteristic transfer of energy toward larger spatial scales. The inviscid two-dimensional equations conserve both kinetic energy and enstrophy. Because these two invariants carry different wavenumber weights, they strongly constrain energy redistribution in Fourier space. Fj\o rtoft's classical argument~\cite{Fjortoft1953} and the dual-cascade theories of Kraichnan~\cite{Kraichnan1967}, Leith~\cite{Leith1968}, and Batchelor~\cite{Batchelor1969} accordingly predict an inverse energy cascade toward lower wavenumbers and a direct enstrophy cascade toward higher wavenumbers. This picture is supported by extensive numerical, experimental, and observational evidence~\cite{BoffettaMusacchio2010,BakerEtAl2023} and forms a basic point of departure for the modern theory of two-dimensional turbulence.
+
+The conservation laws constrain the direction of transfer but do not determine the magnitude of a stationary flux. Recent physical studies illustrate this distinction. Coherent vortices can contain most of the energy while contributing comparatively little to the interscale flux~\cite{WangSesterhennMuller2023}, and state-dependent or instability-driven forcing can suppress inverse transfer~\cite{VanKanEtAl2022}. Benavides and Bustamante~\cite{BenavidesBustamante2026} related the direction of the mean flux to a small bias in Fourier-triad phases and verified the mechanism numerically. These observations lead to a quantitative question: when energy is injected at small scales, what lower bound on the upscale flux follows from the stationary dynamics and the geometry of the forcing?
+
+Several rigorous results describe the statistical structure of an inverse cascade once a nontrivial flux is present. Exact spectral balances and third-order identities were derived by Eyink~\cite{Eyink1996} and Bernard~\cite{Bernard1999}. For stochastic two-dimensional Navier--Stokes equations, Bedrossian, Coti Zelati, Punshon-Smith, and Weber~\cite{BedrossianEtAl2020} proved inverse-energy and direct-enstrophy flux laws under appropriate dissipation and compactness assumptions. Dudley~\cite{Dudley2024} characterized nontrivial inverse-flux laws in terms of energy accumulation near zero wavenumber. Global dissipation estimates, such as those of Kumar and Pakzad~\cite{KumarPakzad2025}, provide further constraints consistent with the dual-cascade picture. These results identify consequences and signatures of a cascade; they do not supply a flux lower bound with explicit dependence on a forcing scale that recedes to high wavenumbers.
+
+The theory of invariant measures provides a different form of nondegeneracy. Under Kuksin's inviscid scaling with fixed spatial forcing, Kuksin~\cite{Kuksin2008} and Kuksin and Shirikyan~\cite{KuksinShirikyan2012} proved nonconcentration of inviscid limiting measures and established small-ball estimates and regularity properties for global observables. Such results control the full flow, but do not separate the response in the forced modes from nonlinear transfer to unforced lower modes. This distinction is essential when the forcing support itself moves to wavenumber $L$: global nonconcentration may then be accounted for entirely by modes near $L$.
+
+Controllability and Malliavin methods show that degenerate forcing can reach unforced Fourier modes through the quadratic nonlinearity; see Agrachev et al.~\cite{AgrachevEtAl2007}, Hairer and Mattingly~\cite{HairerMattingly2006}, and Mattingly and Pardoux~\cite{MattinglyPardoux2006}. In particular, one obtains smooth finite-dimensional densities and quantitative lower-tail estimates for the smallest eigenvalue of the Malliavin covariance in fixed systems. The constants in these results depend on the viscosity, the forced set, and the observed projection, and do not directly control a family in which the forcing scale diverges. Recent work on stochastic Galerkin dynamics and invariant measures further develops this fixed-parameter theory~\cite{BedrossianPunshonSmith2024,CoeHairerTolomeo2025}. What remains is a quantitative estimate that tracks the propagation of randomness from a moving forcing annulus to unforced lower scales.
+
+We prove a scale-resolved lower bound for stationary two-dimensional stochastic Navier--Stokes equations forced in a high-wavenumber annulus. The estimate is nonasymptotic in the viscosity and includes algebraically growing Reynolds numbers as a direct specialization. The argument is carried out directly on the full infinite-dimensional equation. Nearly cancelling forced pairs create an aggregate second-order response in a lower-frequency band; stationary observability and the exact spectral balance convert this response into inverse flux. We also derive a two-invariant spectral evacuation alternative and construct uniformly nondegenerate triad paths through the intermediate scales. Together, these results separate the direct creation of low-frequency activity from the longer-time propagation required for a constant-flux inverse cascade.
+
+Section~\ref{sec:setup} introduces the model, balance laws, and main theorem. Sections~\ref{sec:geometry} and~\ref{sec:atlas} develop the transfer geometry, while Section~\ref{sec:moments} establishes the stationary moment bounds. Sections~\ref{sec:costs} and~\ref{sec:proof-main} prove the bandwise flux estimate, and Section~\ref{sec:discussion} discusses the relation to a constant-flux inverse cascade. Technical estimates and the infinite-dimensional It\^o justification are deferred to the appendices.
+
+\section{Setting and main theorem}\label{sec:setup}
+
+\subsection{Stochastic Navier--Stokes dynamics}\label{subsec:model}
+
+Let $\omega$ be a real-valued, mean-zero vorticity on
+$\T^2=(\R/2\pi\Z)^2$.  Throughout, $L^2(\T^2)$ is equipped with the
+normalized Haar inner product
+\begin{equation}\label{eq:fourier-normalization}
+\langle f,g\rangle
+=\frac1{(2\pi)^2}\int_{\T^2}f(x)\overline{g(x)}\,\dd x.
+\end{equation}
+Writing $\varphi_k(x)=e^{ik\cdot x}$, our complex Fourier coefficients are
+$\omega_k=\langle\omega,\varphi_k\rangle$, so that
+$\omega_{-k}=\overline{\omega_k}$.  For $k\neq0$, set
+\begin{equation}\label{eq:real-fourier-basis}
+C_k=\frac{\varphi_k+\varphi_{-k}}{\sqrt2}
+=\sqrt2\cos(k\cdot x),
+\qquad
+S_k=\frac{\varphi_k-\varphi_{-k}}{i\sqrt2}
+=\sqrt2\sin(k\cdot x).
+\end{equation}
+Thus $C_{-k}=C_k$, $S_{-k}=-S_k$, and $(C_k,S_k)$ is an
+orthonormal basis of the real Fourier plane $\{k,-k\}$.
+
+Set
+\begin{equation}\label{eq:operators}
+A=-\Delta,
+\qquad
+u=-\nabla^\perp A^{-1}\omega,
+\qquad
+\Q(\omega)=-u\cdot\nabla\omega.
+\end{equation}
+Fix $\Lambda>1$ and define
+\begin{equation}\label{eq:forcing-annulus}
+\F_L=\{k\in\Z^2:L\leq\abs{k}\leq\Lambda L\}.
+\end{equation}
+For every $k\neq0$, write $e_{k,1}=C_k$ and $e_{k,2}=S_k$.  Let $\F_L^+$
+contain one representative of each pair $\{k,-k\}$ and write
+$M_L=\abs{\F_L^+}\asymp_\Lambda L^2$. Given $\varepsilon_0>0$, choose
+\begin{equation}\label{eq:forcing-normalization}
+\sigma_{k,L}^2=\frac{\varepsilon_0\abs{k}^2}{M_L},
+\qquad k\in\F_L^+.
+\end{equation}
+We extend this notation evenly to the full annulus by setting
+$\sigma_{-k,L}=\sigma_{k,L}$.
+Let
+\begin{equation}\label{eq:forced-coordinate-set}
+\begin{aligned}
+\mathcal D_L&=\F_L^+\times\{1,2\},
+&j&=(k,\theta)\in\mathcal D_L,
+&\abs{j}&=\abs{k},\\
+\sigma_j&=\sigma_{k,L},
+&e_j&=e_{k,\theta},
+&\xi_j&=\sigma_je_j.
+\end{aligned}
+\end{equation}
+We study
+\begin{equation}\label{eq:stochastic-ns-original}
+\dd\omega_t
+=\bigl[\Q(\omega_t)-\nu_LA\omega_t\bigr]\dd t
++\sum_{j\in\mathcal D_L}\xi_j\dd W_t^j,
+\end{equation}
+where the Brownian motions are independent.
+Then the total kinetic-energy injection rate is
+\begin{equation}\label{eq:energy-injection}
+\frac12\sum_{k\in\F_L^+}\sum_{\theta=1}^2
+\frac{\sigma_{k,L}^2}{\abs{k}^2}=\varepsilon_0.
+\end{equation}
+
+For each fixed $L$ and $\nu_L>0$, equation~\eqref{eq:stochastic-ns-original} is globally well posed and possesses an invariant probability measure; see \cite[Theorems 2.4.6 and 2.5.5]{KuksinShirikyan2012}. We write $\mu_L$ for any invariant measure. All estimates below hold for every such choice and do not require uniqueness.
+
+In Fourier variables,
+\begin{equation}\label{eq:fourier-nonlinearity}
+\Q_k(\omega)
+=\frac12\sum_{\substack{p+q=k\\p,q\neq0}}
+\beta(p,q)\omega_p\omega_q,
+\qquad
+\beta(p,q)=(p\wedge q)
+\left(\frac1{\abs{q}^2}-\frac1{\abs{p}^2}\right).
+\end{equation}
+
+\subsection{Spectral flux balance}\label{subsec:flux}
+
+Let $P_{\leq K}$ denote the Fourier projection onto $0<\abs{k}\leq K$. Define
+\begin{equation}\label{eq:flux-definition}
+E_{\leq K}(\omega)
+=\frac12\langle\omega,A^{-1}P_{\leq K}\omega\rangle,
+\qquad
+\Pi_E(K;\omega)
+=-\langle A^{-1}P_{\leq K}\omega,\Q(\omega)\rangle.
+\end{equation}
+Our sign convention makes downscale transfer positive.
+
+\begin{proposition}[Exact subforcing balance]\label{prop:spectral-balance}
+If $K<L$, then every invariant measure $\mu_L$ satisfies
+\begin{equation}\label{eq:low-frequency-balance}
+\boxed{
+F_L(K):=\E_{\mu_L}[-\Pi_E(K)]
+=\nu_L\E_{\mu_L}\norm{P_{\leq K}\omega}_2^2.}
+\end{equation}
+Consequently, for $1\leq K_1<K_2<L$,
+\begin{equation}\label{eq:flux-monotonicity}
+F_L(K_2)-F_L(K_1)
+=\nu_L\E_{\mu_L}
+\norm{P_{K_1<\abs{k}\leq K_2}\omega}_2^2
+\geq0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The functional $E_{\leq K}$ depends on finitely many Fourier coordinates.
+Applying It\^o's formula to a smooth truncation of this quadratic functional
+and then removing the truncation gives
+\begin{align}
+\frac{\dd}{\dd t}\E E_{\leq K}(\omega_t)
+={}&\E\langle A^{-1}P_{\leq K}\omega_t,\Q(\omega_t)\rangle
+-\nu_L\E\norm{P_{\leq K}\omega_t}_2^2\nonumber\\
+&+\frac12\sum_{j\in\mathcal D_L}
+\norm{A^{-1/2}P_{\leq K}\xi_j}_2^2.
+\label{eq:finite-cutoff-energy-evolution}
+\end{align}
+The last term vanishes when $K<L$.  The first term is
+$-\E\Pi_E(K)$ by definition.  Stationarity makes the left-hand side zero and
+proves \eqref{eq:low-frequency-balance}.  Applying the identity at $K_2$ and
+$K_1$ and subtracting gives \eqref{eq:flux-monotonicity}.  The removal of the
+scalar truncation uses the finite stationary energy and enstrophy moments,
+obtained by applying the same localization to the global quadratic balances;
+equivalently one may first use the finite-mode identity and pass to
+expectation by uniform integrability.
+\end{proof}
+
+The energy balance alone identifies the mean flux below the forcing scale.
+Together with the enstrophy balance, it also restricts where the injected
+energy can be dissipated globally.  The next proposition records this
+complementary consequence.
+Here $P_{<L}$ and $P_{>\Lambda L}$ denote the projections onto the indicated
+strict Fourier regions.
+
+\begin{proposition}[Two-invariant spectral evacuation]
+\label{prop:spectral-evacuation}
+There are constants $\rho_\Lambda>0$ and $L_0\geq2$, depending only on
+$\Lambda$, such that every invariant measure $\mu_L$ with $L\geq L_0$
+satisfies
+\begin{equation}\label{eq:uv-evacuation}
+\nu_L\E_{\mu_L}\norm{P_{>\Lambda L}\omega}_2^2
+\leq(1-\rho_\Lambda)\varepsilon_0
+\end{equation}
+and
+\begin{equation}\label{eq:forcing-low-dichotomy}
+\nu_L\E_{\mu_L}\norm{P_{<L}\omega}_2^2
+\geq\frac{\rho_\Lambda}{2}\varepsilon_0
+\quad\text{or}\quad
+\nu_L\E_{\mu_L}\norm{P_{\F_L}\omega}_2^2
+\geq\frac{\rho_\Lambda}{2}\varepsilon_0.
+\end{equation}
+In particular, the stationary energy dissipation cannot be supported
+entirely above the forcing annulus.
+\end{proposition}
+
+\begin{proof}
+Besides \eqref{eq:energy-injection}, introduce the enstrophy injection rate
+\begin{equation}\label{eq:enstrophy-injection}
+\eta_L
+:=\frac12\sum_{k\in\F_L^+}\sum_{\theta=1}^2\sigma_{k,L}^2
+=\frac{\varepsilon_0}{M_L}
+\sum_{k\in\F_L^+}\abs{k}^2.
+\end{equation}
+The Euler nonlinearity is orthogonal to both $A^{-1}\omega$ and $\omega$.
+Stationary It\^o balances for the corresponding quadratic functionals,
+obtained by smooth scalar localization, therefore give
+\begin{equation}\label{eq:global-two-balances}
+\nu_L\E_{\mu_L}\norm{\omega}_2^2=\varepsilon_0,
+\qquad
+\nu_L\E_{\mu_L}\norm{A^{1/2}\omega}_2^2=\eta_L.
+\end{equation}
+
+It remains to note that the mean injection radius lies a fixed distance
+below the outer edge of the forcing annulus.  Choose
+$1<\Lambda_0<\Lambda$.  The elementary lattice estimate
+\begin{equation*}
+\#\{k\in\Z^2:rL\leq\abs{k}\leq sL\}
+=\pi(s^2-r^2)L^2+O_{r,s}(L)
+\end{equation*}
+shows that, for all sufficiently large $L$, a fraction
+$\vartheta_\Lambda>0$ of the representatives in $\F_L^+$ satisfy
+$\abs{k}\leq\Lambda_0L$.  Hence
+\begin{equation}\label{eq:injection-radius-gap}
+\frac{\eta_L}{\varepsilon_0}
+\leq
+\bigl[\vartheta_\Lambda\Lambda_0^2
++(1-\vartheta_\Lambda)\Lambda^2\bigr]L^2
+=:(\Lambda^2-c_\Lambda)L^2
+\end{equation}
+with $c_\Lambda>0$.
+
+For any $Q>0$, the second balance in \eqref{eq:global-two-balances} gives
+\begin{equation}\label{eq:high-mode-dissipation-bound}
+\nu_L\E_{\mu_L}\norm{P_{>Q}\omega}_2^2
+\leq Q^{-2}\eta_L.
+\end{equation}
+Taking $Q=\Lambda L$ and using \eqref{eq:injection-radius-gap} proves
+\eqref{eq:uv-evacuation} with
+$\rho_\Lambda=c_\Lambda/\Lambda^2$.  The three regions
+$\{0<\abs{k}<L\}$, $\F_L$, and $\{\abs{k}>\Lambda L\}$ partition the
+nonzero Fourier lattice.  Subtracting \eqref{eq:uv-evacuation} from the
+first balance in \eqref{eq:global-two-balances} shows that the first two
+regions carry at least $\rho_\Lambda\varepsilon_0$ of the energy
+dissipation.  At least one carries half this amount, proving
+\eqref{eq:forcing-low-dichotomy}.
+\end{proof}
+
+If $K_L^-:=\max\{\abs{k}:0<\abs{k}<L\}$, then
+Proposition~\ref{prop:spectral-balance} identifies the first alternative in
+\eqref{eq:forcing-low-dichotomy} with
+$F_L(K_L^-)\geq\rho_\Lambda\varepsilon_0/2$.  The proposition does not
+decide which alternative occurs and gives no comparable conclusion at a
+cutoff algebraically separated from $L$.  The main theorem supplies a
+uniform, scale-resolved lower bound at every such cutoff.
+
+\subsection{Main theorem}\label{subsec:main-result}
+
+The quantitative estimate is first stated without prescribing a relation
+between viscosity and forcing wavenumber.
+
+\begin{theorem}[Scale-resolved polynomial lower bound]\label{thm:main}
+Fix $\varepsilon_0>0$ and $\Lambda>1$. There exist $c>0$ and $L_0\geq2$,
+depending only on these parameters, such that the following holds.  For
+every integer $L\geq L_0$, every viscosity $0<\nu_L\leq1$, every invariant
+measure $\mu_L$ of \eqref{eq:stochastic-ns-original}, and every cutoff
+$1\leq K<L$,
+\begin{equation}\label{eq:main-bound}
+\boxed{
+F_L(K)
+=\nu_L\E_{\mu_L}\norm{P_{\leq K}\omega}_2^2
+\geq c\nu_L^{18}K^6L^{-22}.}
+\end{equation}
+\end{theorem}
+
+Thus the power law in the theorem is not created by a distinguished curve in
+parameter space.  It is a three-parameter estimate in $L$, $K$, and
+$\nu_L^{-1}$.  The commonly used algebraic scaling follows immediately.
+
+\begin{corollary}[Algebraic Reynolds families]\label{cor:algebraic-family}
+Fix $\alpha>0$ and $0\leq\gamma<1$.  Let $(K_L)$ be a sequence of cutoffs
+for which there are constants $c_-,c_+>0$ and $L_1$ such that, for every
+integer $L\geq L_1$,
+\begin{equation}\label{eq:parameter-family}
+1\leq K_L<L,
+\qquad
+c_-L^\gamma\leq K_L\leq c_+L^\gamma,
+\qquad
+\nu_L=L^{-\alpha}.
+\end{equation}
+Then, for all sufficiently large $L$,
+\begin{equation}\label{eq:algebraic-cutoff-corollary}
+F_L(K_L)\geq c_{\rm alg}L^{-p(\alpha,\gamma)},
+\qquad
+p(\alpha,\gamma)=22+18\alpha-6\gamma.
+\end{equation}
+Here $c_{\rm alg}=c_0c_-^6>0$, where $c_0$ is the constant in
+Theorem~\ref{thm:main}; in particular, the lower-bound constant depends only
+on $\varepsilon_0$, $\Lambda$, and $c_-$.
+\end{corollary}
+
+With the box size, energy injection, and reference velocity fixed, the
+dimensionless Reynolds number is proportional to $\nu_L^{-1}$; hence
+\eqref{eq:parameter-family} describes algebraic Reynolds-number growth.
+The numerical exponents in \eqref{eq:main-bound}--\eqref{eq:algebraic-cutoff-corollary} carry no particular physical significance. They are convenient explicit outputs of the estimates below and can be improved by sharpening the individual bounds. The substantive conclusions are that the exponent is finite and that the lower bound resolves the growth of the cumulative flux as the cutoff moves through the subforcing range.
+
+Figure~\ref{fig:proof-architecture} summarizes the argument.
+\begin{figure}[!ht]
+\centering
+\resizebox{0.76\linewidth}{!}{\input{figures/proof_architecture_tikz.tex}}
+\caption{Proof architecture. Forced-mode geometry and stationary moment estimates control the aggregate bracket and drift costs on a lower-frequency output band. A vector-valued observability inequality produces band variance, which the exact balance converts into the scale-resolved flux bound.}
+\label{fig:proof-architecture}
+\end{figure}
+
+\section{Second-order transfer geometry}\label{sec:geometry}
+
+We first quantify the direct high--high-to--low interaction uniformly over a
+range of output modes.  Recall the real forced coordinates and noise
+directions from \eqref{eq:forced-coordinate-set}, and set
+\begin{equation}\label{eq:noise-directions}
+\mathsf X_j=D_{\xi_j},
+\qquad j\in\mathcal D_L.
+\end{equation}
+For a nonzero wavevector $m\notin\F_L$, let
+$h_{m,1},h_{m,2}$ be the two real coordinates in the plane
+$\{m,-m\}$, and let $N_{m,\theta}$ be the corresponding component of
+$\Q_m$.  Define
+\begin{equation}\label{eq:output-mode-drift}
+\lambda_m=\nu_L\abs{m}^2,
+\qquad
+Y_{m,\theta}=N_{m,\theta}-\lambda_mh_{m,\theta}.
+\end{equation}
+Since the output is unforced,
+\begin{equation}\label{eq:unforced-output}
+\mathsf X_jh_{m,\theta}=0,
+\qquad
+\mathsf X_i\mathsf X_jY_{m,\theta}
+=D^2N_{m,\theta}[\xi_i,\xi_j].
+\end{equation}
+The second derivative is deterministic because the Euler nonlinearity is
+quadratic.
+
+We shall use the following elementary lattice estimate.  It is included to
+make the uniformity in the direction of the output explicit.
+
+\begin{lemma}[Uniform count for a fixed regular family]\label{lem:sector-count}
+Let $\mathscr S_0\subset\R^2$ be a fixed bounded planar region of positive
+area whose boundary is the union of at most $N$ compact rectifiable arcs.
+There is a constant $C_{\mathscr S_0}<\infty$ such that, for every $L\geq1$
+and every rotation $O\in SO(2)$,
+\begin{equation}\label{eq:lattice-boundary-count}
+\#\bigl((LO\mathscr S_0)\cap\Z^2\bigr)
+\geq L^2\abs{\mathscr S_0}-C_{\mathscr S_0}L.
+\end{equation}
+Consequently, the rotated dilates of any fixed annular sector of positive
+area contain at least $cL^2$ lattice points for all sufficiently large $L$,
+uniformly in the rotation.
+\end{lemma}
+
+\begin{proof}
+Put $\mathscr S=LO\mathscr S_0$ and
+$Q_n=n+[-1/2,1/2)^2$.  If $x\in\mathscr S$ lies in the unique square $Q_n$
+and $n\notin\mathscr S$, the segment from $x$ to $n$ meets
+$\partial\mathscr S$; hence
+$\operatorname{dist}(x,\partial\mathscr S)\leq\sqrt2/2$.  The disjoint unit
+squares therefore give
+\begin{equation*}
+\abs{\mathscr S}
+\leq \#(\mathscr S\cap\Z^2)
++\abs{\{x:\operatorname{dist}(x,\partial\mathscr S)\leq\sqrt2/2\}}.
+\end{equation*}
+If $\Gamma$ is the union of at most $N$ rectifiable arcs of total length
+$P$, a subdivision of arclength parametrizations into pieces of length at
+most $r$ and a covering by radius-$2r$ disks gives the elementary bound
+\begin{equation*}
+\abs{\{x:\operatorname{dist}(x,\Gamma)\leq r\}}
+\leq C(rP+Nr^2).
+\end{equation*}
+Here $P=L\mathcal H^1(\partial\mathscr S_0)$, while $N$ is fixed and
+rotation preserves length.  Taking $r=\sqrt2/2$ and using $L\geq1$ proves
+\eqref{eq:lattice-boundary-count}.
+\end{proof}
+
+\begin{proposition}[Uniform forced-pair family]\label{prop:forced-pairs}
+There are $\delta\in(0,1)$, $c_{\#},c_\beta>0$, and $L_0\geq2$,
+depending only on $\Lambda$, such that the following holds.  For every
+$L\geq L_0$ and every $m\in\Z^2\setminus\{0\}$ with
+$\abs{m}\leq\delta L$, there are at least $c_{\#}L^2$ pairs
+$(p,q)\in\F_L^2$ satisfying
+\begin{equation}\label{eq:output-pair-properties}
+p+q=m,
+\qquad
+\abs{\beta(p,q)}
+\geq c_\beta\frac{\abs{m}^2}{L^2}.
+\end{equation}
+The pairs may be chosen so that no Fourier plane $\{r,-r\}$ occurs in two
+distinct pairs.
+\end{proposition}
+
+\begin{proof}
+Choose $\eta>0$ so that
+$1+4\eta<\Lambda-4\eta$, and then choose $\delta>0$ sufficiently small
+relative to $\eta$.  Define the fixed annular sector
+\begin{equation}\label{eq:buffered-forcing-sector}
+\mathscr S_0
+=\{r(\cos\phi,\sin\phi):
+1+4\eta\leq r\leq\Lambda-4\eta,
+\ \pi/6\leq\phi\leq\pi/3\}.
+\end{equation}
+For a fixed nonzero output $m$, choose $O_m\in SO(2)$ with
+$O_m(1,0)=m/\abs{m}$ and set $\mathscr S_{m,L}=LO_m\mathscr S_0$.  On this
+sector both the sine and the cosine of the angle between $x$ and $m$ are at
+least $1/2$.  Lemma~\ref{lem:sector-count} therefore gives
+\begin{equation}\label{eq:sector-cardinality}
+\#(\mathscr S_{m,L}\cap\Z^2)\geq cL^2.
+\end{equation}
+For each such lattice point $p$, put $q=m-p$.  The radial buffer and
+$\abs{m}\leq\delta L$ ensure that $p,q\in\F_L$.  Moreover,
+\begin{equation}\label{eq:output-wedge-gap}
+\abs{p\wedge q}=\abs{p\wedge m}\geq cL\abs{m},
+\qquad
+\bigl|\abs{p}^2-\abs{q}^2\bigr|
+=\abs{2p\cdot m-\abs{m}^2}
+\geq cL\abs{m}.
+\end{equation}
+Since $\abs{p},\abs{q}\asymp L$, formula~\eqref{eq:fourier-nonlinearity}
+gives the second inequality in \eqref{eq:output-pair-properties}.  To obtain
+driver-disjoint pairs, form a graph whose vertices are the real Fourier
+planes $\{r,-r\}$ and whose candidate edges join the planes of $p$ and
+$m-p$.  A vertex occurs in only a uniformly bounded number of candidate
+edges, because the relations $q=m-p$ and the sign identifications leave only
+finitely many possibilities.  The graph thus has uniformly bounded maximum
+degree.  The elementary greedy matching algorithm removes at most a fixed
+number of edges at each selection and retains $cL^2$ edges.  This proves the
+last assertion.
+\end{proof}
+
+\begin{proposition}[Scale-resolved second bracket]\label{prop:hessian}
+With $\delta$ as in Proposition~\ref{prop:forced-pairs}, there is $c_H>0$
+such that, for every $0<\abs{m}\leq\delta L$ and
+$\theta\in\{1,2\}$,
+\begin{equation}\label{eq:hessian-lower}
+H_{m,\theta,L}
+:=\sum_{i,j\in\mathcal D_L}
+\abs{\mathsf X_i\mathsf X_jY_{m,\theta}}^2
+\geq
+c_H\varepsilon_0^2\frac{\abs{m}^4}{L^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix an output $m$ covered by Proposition~\ref{prop:forced-pairs}.  Use the
+normalized real basis \eqref{eq:real-fourier-basis}, and let $\pi_m$ denote
+the orthogonal projection onto $\spanop\{C_m,S_m\}$.  The symmetric bilinear map
+\begin{equation}\label{eq:bilinear-second-derivative}
+\mathscr B(U,V)=D^2\Q[U,V]
+\end{equation}
+is independent of the state and satisfies
+\begin{equation*}
+\bigl(\mathscr B(U,V)\bigr)_k
+=\sum_{\substack{r+s=k\\r,s\neq0}}\beta(r,s)U_rV_s.
+\end{equation*}
+Fix a pair $(p,q)$ from
+Proposition~\ref{prop:forced-pairs}, write $\beta=\beta(p,q)$, and set
+$d=p-q$.  In the normalization \eqref{eq:real-fourier-basis}, $C_p$ has
+coefficients $1/\sqrt2$ at $p$ and $-p$, while $S_p$ has coefficients
+$-i/\sqrt2$ and $i/\sqrt2$.  Substitution gives
+\begin{align}
+\mathscr B(C_p,C_q)&=\frac\beta{\sqrt2}(C_m-C_d),\nonumber\\
+\mathscr B(S_p,S_q)&=-\frac\beta{\sqrt2}(C_m+C_d),\nonumber\\
+\mathscr B(C_p,S_q)&=\frac\beta{\sqrt2}(S_m+S_d),\nonumber\\
+\mathscr B(S_p,C_q)&=\frac\beta{\sqrt2}(S_m-S_d).
+\label{eq:four-phase-formulas}
+\end{align}
+Consequently,
+\begin{align}
+\pi_m\mathscr B(C_p,C_q)&=\frac\beta{\sqrt2}C_m,
+&\pi_m\mathscr B(S_p,S_q)&=-\frac\beta{\sqrt2}C_m,\nonumber\\
+\pi_m\mathscr B(C_p,S_q)&=\frac\beta{\sqrt2}S_m,
+&\pi_m\mathscr B(S_p,C_q)&=\frac\beta{\sqrt2}S_m.
+\label{eq:projected-four-phase}
+\end{align}
+
+Orienting either driver plane by the opposite representative changes only
+the sign of its sine direction and hence leaves the Gram matrix below
+unchanged.
+
+The noise directions associated with $p$ and $q$ have amplitudes
+$\sigma_{p,L}$ and $\sigma_{q,L}$. Define
+\begin{equation}\label{eq:pair-amplitude}
+a_{p,q}=\frac1{\sqrt2}\sigma_{p,L}\sigma_{q,L}\beta(p,q).
+\end{equation}
+Retaining one of the two ordered Hessian blocks for this plane pair, the four
+phase choices give the following second derivatives in the basis
+$(C_m,S_m)$:
+\begin{equation}\label{eq:four-response-vectors}
+\begin{pmatrix}a_{p,q}\\0\end{pmatrix},
+\quad
+\begin{pmatrix}-a_{p,q}\\0\end{pmatrix},
+\quad
+\begin{pmatrix}0\\a_{p,q}\end{pmatrix},
+\quad
+\begin{pmatrix}0\\a_{p,q}\end{pmatrix}.
+\end{equation}
+Their Gram matrix is
+\begin{equation}\label{eq:pair-gram}
+2a_{p,q}^2I_2
+=\sigma_{p,L}^2\sigma_{q,L}^2
+\beta(p,q)^2I_2.
+\end{equation}
+On $\F_L$, the normalization \eqref{eq:forcing-normalization} and
+$M_L\asymp L^2$ imply $\sigma_{p,L}^2\asymp\varepsilon_0$. Let
+$\mathbf Y_m=(Y_{m,1},Y_{m,2})$.  Retaining one ordered block for each pair
+and summing \eqref{eq:pair-gram} over the $cL^2$ disjoint pairs from
+Proposition~\ref{prop:forced-pairs}, then using
+$\abs{\beta(p,q)}\geq c\abs{m}^2L^{-2}$ gives
+\begin{equation}\label{eq:full-gram-lower}
+\sum_{i,j}(\mathsf X_i\mathsf X_j\mathbf Y_m)
+(\mathsf X_i\mathsf X_j\mathbf Y_m)^{\mathsf T}
+\succeq c\varepsilon_0^2\frac{\abs{m}^4}{L^2}I_2.
+\end{equation}
+Either diagonal entry is \eqref{eq:hessian-lower}.
+\end{proof}
+
+Conceptually, \eqref{eq:hessian-lower} is a second-order bracket estimate. If
+$b_L(\omega)=\Q(\omega)-\nu_LA\omega$, then
+\begin{equation}\label{eq:bracket-interpretation}
+\mathsf X_jY_{m,\theta}=[\mathsf X_j,b_L]h_{m,\theta},
+\qquad
+\mathsf X_i\mathsf X_jY_{m,\theta}
+=[\mathsf X_i,[\mathsf X_j,b_L]]h_{m,\theta}.
+\end{equation}
+Thus the strength of the direct response grows with the output wavenumber.
+Figure~\ref{fig:forcing-geometry} illustrates the corresponding
+high--high-to--low geometry.
+
+\begin{figure}[!ht]
+\centering
+\resizebox{0.78\linewidth}{!}{\input{figures/forcing_annulus_geometry_tikz.tex}}
+\caption{Nearly cancelling forced wavevectors $p$ and $q$ produce an unforced output $m=p+q$.  A positive-area sector supplies $O(L^2)$ driver-disjoint pairs.  Their squared responses add to the scale-resolved bracket lower bound \eqref{eq:hessian-lower}.}
+\label{fig:forcing-geometry}
+\end{figure}
+
+\section{A downward triad atlas}\label{sec:atlas}
+
+The preceding brackets describe direct interactions between the forcing
+annulus and lower output modes.  The Fourier interaction graph also contains
+uniformly nondegenerate paths that descend through intermediate scales.  The
+following deterministic result makes this second geometric fact explicit.
+
+The construction starts in the continuum.  Given $k\in\R^2$, set
+\begin{equation}\label{eq:continuum-atlas-prototype}
+\bar r=\frac{(I+R)k}{3},
+\qquad
+\bar q=\bar r-k=\frac{(-2I+R)k}{3}.
+\end{equation}
+Then $k+\bar q=\bar r$ and
+\begin{equation}\label{eq:continuum-atlas-data}
+\abs{\bar r}^2=\frac29\abs{k}^2,
+\qquad
+\abs{\bar q}^2=\frac59\abs{k}^2,
+\qquad
+k\wedge\bar q=\frac13\abs{k}^2.
+\end{equation}
+Thus both output legs are strictly shorter than $k$, the three radii remain
+separated, and the triad is uniformly transverse.  Coordinatewise rounding
+turns this continuum relation into a lattice relation at a bounded additive
+cost.  The particular fractions in \eqref{eq:continuum-atlas-prototype} are
+only a convenient choice: the same construction works for an open set of
+linear maps $aI+bR$ for which the three continuum radii are distinct and
+$b\neq0$.  We use \eqref{eq:continuum-atlas-prototype} because its length and
+wedge identities are especially transparent.
+
+Let $R$ denote counterclockwise rotation by $\pi/2$ and let
+$\mathrm{nint}$ round each coordinate to the nearest integer.  For
+$k\in\Z^2$, define
+\begin{equation}\label{eq:atlas-map}
+r(k)=\mathrm{nint}\left(\frac{(I+R)k}{3}\right),
+\qquad
+q(k)=r(k)-k.
+\end{equation}
+
+\begin{proposition}[Uniform downward triad]\label{prop:downward-triad}
+For every $k\in\Z^2$ with $\abs{k}\geq50$, the relation
+\begin{equation}\label{eq:downward-relation}
+k+q(k)=r(k)
+\end{equation}
+is a nondegenerate completed triad and satisfies
+\begin{equation}\label{eq:atlas-radius-bounds}
+\frac25\abs{k}\leq\abs{r(k)}\leq\frac12\abs{k},
+\qquad
+\frac7{10}\abs{k}\leq\abs{q(k)}\leq\frac45\abs{k}.
+\end{equation}
+All three port coefficients are bounded away from zero:
+\begin{equation}\label{eq:atlas-coupling-bound}
+\min\bigl\{
+\abs{\beta(k,q(k))},
+\abs{\beta(k,-r(k))},
+\abs{\beta(q(k),-r(k))}
+\bigr\}
+\geq\frac18.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write
+\begin{equation}\label{eq:atlas-rounding-error}
+e(k)=r(k)-\frac{(I+R)k}{3}.
+\end{equation}
+Since the coordinates of $(I+R)k$ are integers, coordinatewise rounding
+after division by three gives $\abs{e(k)}\leq\sqrt2/3$.  Before rounding,
+\begin{equation}\label{eq:atlas-unrounded-lengths}
+\left|\frac{(I+R)k}{3}\right|=\frac{\sqrt2}{3}\abs{k},
+\qquad
+\left|\frac{(-2I+R)k}{3}\right|=\frac{\sqrt5}{3}\abs{k}.
+\end{equation}
+The triangle inequality and $\abs{k}\geq50$ give
+\eqref{eq:atlas-radius-bounds}.  In particular, $q(k)$ and $r(k)$ are
+nonzero.
+
+Since
+\begin{equation}\label{eq:atlas-wedge}
+q(k)=\frac{(-2I+R)k}{3}+e(k),
+\qquad
+k\wedge q(k)=\frac13\abs{k}^2+k\wedge e(k),
+\end{equation}
+the same rounding bound gives
+\begin{equation}\label{eq:atlas-nondegeneracy-estimates}
+\abs{k\wedge q(k)}\geq\frac14\abs{k}^2,
+\qquad
+\abs{k}^2-\abs{q(k)}^2\geq\frac13\abs{k}^2,
+\qquad
+\abs{q(k)}^2\leq\frac23\abs{k}^2.
+\end{equation}
+Substitution into the definition of $\beta$ yields
+$\abs{\beta(k,q(k))}\geq1/8$.  The three port cross products have the
+same absolute value, and the radius bounds in
+\eqref{eq:atlas-radius-bounds} give the same estimate at the other two
+ports.
+\end{proof}
+
+\begin{corollary}[Logarithmic-depth atlas]\label{cor:downward-atlas}
+Starting from any $k_0$ with $\abs{k_0}\geq K_0\geq50$ and iterating
+$k_{j+1}=r(k_j)$ until $\abs{k_d}<K_0$, one has
+\begin{equation}\label{eq:atlas-depth}
+d\leq
+\left\lceil\log_2\frac{\abs{k_0}}{K_0}\right\rceil+1
+\end{equation}
+and
+\begin{equation}\label{eq:atlas-route-cost}
+\sum_{j=0}^{d-1}\abs{k_j}^2
+\leq\frac43\abs{k_0}^2.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:downward-triad} gives
+$\abs{k_{j+1}}\leq\abs{k_j}/2$, which proves
+\eqref{eq:atlas-depth}.  Summing the resulting geometric series proves
+\eqref{eq:atlas-route-cost}.
+\end{proof}
+
+The second estimate in Corollary~\ref{cor:downward-atlas} also controls the
+linear damping accumulated along a selected route.  If a time increment
+$\tau_j\leq\tau$ is assigned to the $j$th port, then
+\begin{equation}\label{eq:atlas-damping-action}
+\sum_{j=0}^{d-1}\nu_L\tau_j\abs{k_j}^2
+\leq\frac43\nu_L\tau\abs{k_0}^2.
+\end{equation}
+In particular, the logarithmic number of steps does not by itself introduce
+a logarithmic viscous cost.  This observation is purely geometric; it does
+not control the time actually required for the stationary dynamics to
+populate the selected ports.
+
+The atlas is an unsigned geometric statement.  It proves that neither
+degenerate coupling nor accumulated squared-wavenumber cost obstructs a
+downward route, but it does not assert that the stationary mean current
+follows these selected triads.  This distinction will be revisited in
+Section~\ref{sec:discussion}.
+
+\section{Stationary moment estimates}\label{sec:moments}
+
+We next record the moment bounds used to control the two drift costs in the bracket argument. They are derived directly from a stationary solution of the full equation. Introduce
+\begin{equation}\label{eq:rescaling}
+X=\sqrt{\nu_L}\,\omega,
+\qquad
+s=\nu_Lt.
+\end{equation}
+In the rescaled time,
+\begin{equation}\label{eq:rescaled-equation}
+\dd X_s
+=\bigl[\nu_L^{-3/2}\Q(X_s)-AX_s\bigr]\dd s
++\sum_{j\in\mathcal D_L}\sigma_je_j\dd W_s^j.
+\end{equation}
+After renaming the time-rescaled Brownian motions, we write $\E$ for
+expectation under the stationary law $(\sqrt{\nu_L}\,\cdot)_\#\mu_L$.
+Set
+\begin{equation}\label{eq:e-z-p}
+e=\norm{A^{-1/2}X}_2^2,
+\qquad
+z=\norm{X}_2^2,
+\qquad
+p=\norm{A^{1/2}X}_2^2.
+\end{equation}
+The Euler term is orthogonal to both $A^{-1}X$ and $X$. With
+\begin{equation}\label{eq:injection-rates}
+I_E=\sum_{j\in\mathcal D_L}\frac{\sigma_j^2}{\abs{j}^2}=2\varepsilon_0,
+\qquad
+I_Z=\sum_{j\in\mathcal D_L}\sigma_j^2\asymp\varepsilon_0L^2,
+\end{equation}
+stationary It\^o identities give
+\begin{equation}\label{eq:mean-balances}
+\E z=\varepsilon_0,
+\qquad
+\E p=\frac12I_Z\asymp\varepsilon_0L^2.
+\end{equation}
+
+\begin{proposition}[Uniform stationary moment bounds]\label{prop:moment-chain}
+There is a constant $C$, depending only on $\Lambda$ and $\varepsilon_0$, such that
+\begin{equation}\label{eq:coarse-moments-one}
+\E e^2\leq C,
+\qquad
+\E z^2\leq CL^{4/3},
+\end{equation}
+\begin{equation}\label{eq:coarse-moments-two}
+\E(ep)\leq CL^2,
+\qquad
+\E(ez)\leq C,
+\end{equation}
+and
+\begin{equation}\label{eq:coarse-moments-three}
+\E(e^2p)+\E(ez^2)\leq CL^2.
+\end{equation}
+\end{proposition}
+
+Only the energy and enstrophy cancellations, the finite-rank forcing
+normalization, and standard two-dimensional interpolation enter the proof.
+In particular, no unknown low-frequency quantity is used.
+
+\begin{proof}
+Since the noise is finite rank and spatially smooth, the stationary
+higher-Sobolev estimates
+\cite[Proposition 2.4.12 and Exercise 2.5.8]{KuksinShirikyan2012}
+give, for each fixed $L$ and $\nu_L>0$, finite moments of every polynomial
+Sobolev observable used below.  We use these qualitative bounds only to
+remove smooth localizations; their constants do not enter any of the uniform
+estimates.  Let $\mathscr G_L$ denote the generator of the rescaled equation
+\eqref{eq:rescaled-equation}, and set
+\begin{equation}\label{eq:carre-rescaled}
+\Gamma(f,g)
+=\sum_{j\in\mathcal D_L}(\mathsf X_jf)(\mathsf X_jg),
+\qquad
+\Gamma(f)=\Gamma(f,f).
+\end{equation}
+Direct differentiation gives
+\begin{equation}\label{eq:generator-e-z}
+\mathscr G_Le=-2z+I_E,
+\qquad
+\mathscr G_Lz=-2p+I_Z,
+\end{equation}
+and
+\begin{equation}\label{eq:gamma-bounds}
+\Gamma(e)\leq CL^{-2}e,
+\qquad
+\abs{\Gamma(e,z)}\leq Ce,
+\qquad
+\Gamma(z)\leq Cz.
+\end{equation}
+
+Since $z\geq e$, \eqref{eq:generator-e-z} implies
+$\mathscr G_Le\leq-2e+I_E$. For sufficiently small $\eta>0$,
+\begin{equation}\label{eq:exponential-e-drift}
+\mathscr G_L\exp(\eta e)
+\leq(C-ce)\exp(\eta e).
+\end{equation}
+The invariant-measure Lyapunov truncation applied to
+\eqref{eq:exponential-e-drift}, followed by Fatou's lemma, yields
+\begin{equation}\label{eq:exponential-e-moment}
+\E\exp(\eta e)\leq C.
+\end{equation}
+In particular, $\E e^2\leq C$.
+
+The Fourier Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:z2-ep}
+z^2\leq ep.
+\end{equation}
+Applying the stationary identity first to bounded smooth truncations of
+$z^2$, retaining the nonnegative dissipation term by Fatou's lemma, and then
+removing the truncation gives
+\begin{equation}\label{eq:zp-bound}
+\E(zp)\leq CL^2.
+\end{equation}
+Moreover, \eqref{eq:z2-ep} implies $z^3/e\leq zp$, with the quotient set to
+zero at $e=0$. Hence
+\begin{align}
+\E z^2
+&=\E\left[(e^2)^{1/3}
+\left(\frac{z^3}{e}\right)^{2/3}\right]\nonumber\\
+&\leq(\E e^2)^{1/3}
+\left(\E\frac{z^3}{e}\right)^{2/3}
+\leq CL^{4/3}.
+\label{eq:z2-final}
+\end{align}
+
+The same truncation argument applied to $ez$ gives
+\begin{equation}\label{eq:stationary-ez}
+2\E(ep)+2\E z^2
+\leq I_Z\E e+I_E\E z+\E\abs{\Gamma(e,z)}.
+\end{equation}
+Since $\E e\leq\E z=\varepsilon_0$, this yields
+$\E(ep)\leq CL^2$. Similarly, truncation of $e^2$ gives
+\begin{equation}\label{eq:stationary-e2}
+4\E(ez)\leq2I_E\E e+\E\Gamma(e),
+\end{equation}
+and therefore $\E(ez)\leq C$.
+
+It remains to justify the highest mixed observable without discarding a
+sign-indefinite term.  Set $f=e^2z$.  The generator product rule gives
+\begin{equation}\label{eq:generator-e2z}
+\mathscr G_Lf
+=-2e^2p-4ez^2+I_Ze^2+2I_Eez
++z\Gamma(e)+2e\Gamma(e,z),
+\end{equation}
+while
+\begin{align}
+\Gamma(f)
+&=4e^2z^2\Gamma(e)+4e^3z\Gamma(e,z)+e^4\Gamma(z)\nonumber\\
+&\leq C(e^3z^2+e^4z).
+\label{eq:gamma-e2z}
+\end{align}
+The fixed-parameter Sobolev moments cited at the start of the proof imply
+$\mathscr G_Lf,\Gamma(f)\in L^1(\mu_L)$.
+
+Choose a smooth saturation $\vartheta$ with $\vartheta(r)=r$ for
+$0\leq r\leq1$, constant for $r\geq2$, and bounded first two derivatives,
+and put $\vartheta_n(r)=n\vartheta(r/n)$.  Stationarity of the bounded
+observable $\vartheta_n(f)$, first under the same Sobolev stopping used
+above and then after removing that stopping with the fixed-parameter
+moments, gives
+\begin{equation}\label{eq:localized-e2z}
+0=\E\left[
+\vartheta_n'(f)\mathscr G_Lf
++\frac12\vartheta_n''(f)\Gamma(f)
+\right].
+\end{equation}
+The first term converges by dominated convergence.  Since
+$\abs{\vartheta_n''}\leq Cn^{-1}$ and its support on the range of $f$ is
+contained in $\{n\leq f\leq2n\}$,
+\begin{equation*}
+\abs{\E[\vartheta_n''(f)\Gamma(f)]}
+\leq\frac Cn\E[\Gamma(f)\mathbf 1_{\{n\leq f\leq2n\}}]
+\longrightarrow0.
+\end{equation*}
+Thus \eqref{eq:generator-e2z} yields the exact identity
+\begin{align}
+2\E(e^2p)+4\E(ez^2)
+={}&I_Z\E e^2+2I_E\E(ez)\nonumber\\
+&+\E[z\Gamma(e)]+2\E[e\Gamma(e,z)].
+\label{eq:stationary-e2z}
+\end{align}
+Taking an absolute value only on the last mixed term, and then using
+\eqref{eq:gamma-bounds} and the estimates already proved, bounds the
+right-hand side by $CL^2$.
+\end{proof}
+
+\section{Drift costs}\label{sec:costs}
+
+Fix $m$ with $0<\abs{m}\leq\delta L$ and one real phase. To lighten
+notation write $h=h_{m,\theta}$, $N=N_{m,\theta}$,
+$Y=Y_{m,\theta}$, and $\lambda=\lambda_m$. The fixed-output estimate in
+Appendix~\ref{app:fixed-output-proof} makes $N$ a continuous quadratic
+functional on $\dot H^{-1}(\T^2)$. Along a stationary solution of the full
+equation, define
+\begin{equation}\label{eq:g-J-a-definitions}
+g_j=\mathsf X_jY=\mathsf X_jN,
+\qquad
+J^{(0)}=DN[b_L]+\frac12\sum_{j\in\mathcal D_L}D^2N[\xi_j,\xi_j],
+\qquad
+a_j=Dg_j[b_L].
+\end{equation}
+Thus the It\^o drift of $Y$ is $J^{(0)}-\lambda Y$; the explicit output
+damping is kept separate rather than estimated as part of the acceleration.
+Set
+\begin{equation}\label{eq:B-C-definitions}
+B_{m,L}=\sum_{j\in\mathcal D_L}\E_{\mu_L}\abs{a_j}^2,
+\qquad
+C_{m,L}=\E_{\mu_L}\abs{J^{(0)}}^2,
+\end{equation}
+and
+\begin{equation}\label{eq:G-definition}
+G_{m,L}=\sum_{j\in\mathcal D_L}\E_{\mu_L}\abs{g_j}^2.
+\end{equation}
+
+\begin{proposition}[Output-dependent drift costs]\label{prop:costs}
+There is a constant $C$, independent of $m$, $L$, and
+$\nu_L\in(0,1]$, such that, whenever $0<\abs{m}\leq\delta L$,
+\begin{equation}\label{eq:G-bound}
+G_{m,L}\leq C\abs{m}^4\nu_L^{-1}L^{-4},
+\end{equation}
+\begin{equation}\label{eq:B-coarse}
+B_{m,L}
+\leq C\abs{m}^4
+\left(\nu_L^{-2}L^{-1/3}+\nu_L\right)
+\leq C\abs{m}^4\nu_L^{-2},
+\end{equation}
+and
+\begin{equation}\label{eq:C-coarse}
+C_{m,L}
+\leq C\abs{m}^4
+\left(\nu_L^{-3}L^2+L^2\right)
+\leq C\abs{m}^4\nu_L^{-3}L^2.
+\end{equation}
+\end{proposition}
+
+The proof is given in Appendix~\ref{app:cost-details}. The factors
+$\abs{m}^4$ are the squared cost of observing the Euler nonlinearity at
+output $m$. Separating $-\lambda Y$ is essential: estimating it inside
+$C_{m,L}$ would introduce an artificial $\abs{m}^8$ term and erase the gain
+from summing a growing output band.
+
+The quadratic output functional is treated by the variational It\^o
+formula in the Gelfand triple
+$L^2_0\subset\dot H^{-1}\subset\dot H^{-2}$; the linear Fourier functionals
+are read directly from the weak equation. Appendix~\ref{app:ito-details}
+records the precise justification. Along the stationary solution,
+\begin{align}
+\dd h_t&=Y_t\dd t,\label{eq:semimartingale-h}\\
+\dd Y_t&=(J_t^{(0)}-\lambda Y_t)\dd t
++\sum_jg_{j,t}\dd W_t^j,\label{eq:semimartingale-Y}\\
+\dd g_{j,t}&=a_{j,t}\dd t
++\sum_i c_{ij}\dd W_t^i,
+\qquad
+c_{ij}=\mathsf X_i\mathsf X_jY.
+\label{eq:semimartingale-g}
+\end{align}
+
+\section{Bandwise stationary observability}\label{sec:proof-main}
+
+The probabilistic core of the proof is most naturally formulated for a
+finite-dimensional band of observables.  This form retains the orthogonality
+between distinct output Fourier planes and avoids a separate modewise
+propagation followed by summation.
+
+\begin{proposition}[Damping-aware stationary observability]
+\label{prop:stationary-descent}
+Let $\mathsf E$ be a finite-dimensional real Hilbert space and let $D$ be a
+positive self-adjoint operator on $\mathsf E$ with
+$\lambda_+=\norm{D}>0$.  Suppose that jointly stationary square-integrable
+processes with values in $\mathsf E$ satisfy
+\begin{align}
+\dd h_t&=Y_t\dd t,\label{eq:abstract-band-h}\\
+\dd Y_t&=(J_t^{(0)}-DY_t)\dd t
++\sum_jg_{j,t}\dd W_t^j,\label{eq:abstract-band-Y}\\
+\dd g_{j,t}&=a_{j,t}\dd t
++\sum_i c_{ij}\dd W_t^i,\label{eq:abstract-band-g}
+\end{align}
+where the Brownian family is finite and the $c_{ij}\in\mathsf E$ are
+deterministic.  Define
+\begin{equation}\label{eq:abstract-HBC}
+H=\sum_{i,j}\norm{c_{ij}}^2,
+\qquad
+B=\sum_j\E\norm{a_j}^2,
+\qquad
+C=\E\norm{J^{(0)}}^2.
+\end{equation}
+If $H>0$, then $B,C>0$ and
+\begin{equation}\label{eq:stationary-descent}
+\boxed{
+\operatorname{Var}(h)
+\geq2^{-16}\min\left\{
+H^4B^{-2}\lambda_+^{-2}C^{-1},
+H^8B^{-4}C^{-3}
+\right\},}
+\end{equation}
+where $\operatorname{Var}(h)=\E\norm{h-\E h}^2$.  The same estimate holds
+with $\operatorname{Var}(h)$ replaced by $\E\norm{h}^2$.
+\end{proposition}
+
+\begin{proof}
+Set
+\begin{equation*}
+G=\sum_j\E\norm{g_j}^2,
+\qquad
+V=\E\norm{Y}^2.
+\end{equation*}
+After smooth localization, It\^o's formula applied to
+$\sum_j\norm{g_j}^2$ gives
+\begin{equation}\label{eq:first-stationary-identity}
+H=-2\sum_j\E\langle g_j,a_j\rangle
+\leq2G^{1/2}B^{1/2}.
+\end{equation}
+The same argument for $\norm{Y}^2$, with the damping retained, gives
+\begin{align}
+G
+&=2\E\langle Y,DY\rangle
+-2\E\langle Y,J^{(0)}\rangle\nonumber\\
+&\leq2\lambda_+V+2V^{1/2}C^{1/2}.
+\label{eq:second-stationary-identity}
+\end{align}
+At least one term on the right is at least $G/2$, and hence
+\begin{equation}\label{eq:Y-lower-two-branches}
+V\geq
+\min\left\{\frac{G}{4\lambda_+},\frac{G^2}{16C}\right\}.
+\end{equation}
+
+It remains to descend from $Y$ to $h$.  Stationarity in
+\eqref{eq:abstract-band-h} applied to $\norm{h}^2$ and
+$\langle h,Dh\rangle$ yields
+\begin{equation}\label{eq:band-orthogonality-identities}
+\E\langle h,Y\rangle=0,
+\qquad
+\E\langle Dh,Y\rangle=0.
+\end{equation}
+There is no quadratic-variation correction in the product
+$\langle h,Y\rangle$.  Using the second identity in
+\eqref{eq:band-orthogonality-identities} and the self-adjointness of $D$,
+stationarity therefore gives
+\begin{equation}\label{eq:third-stationary-identity}
+V=-\E\langle h,J^{(0)}\rangle
+\leq(\E\norm{h}^2)^{1/2}C^{1/2}.
+\end{equation}
+Combining \eqref{eq:first-stationary-identity},
+\eqref{eq:Y-lower-two-branches}, and
+\eqref{eq:third-stationary-identity} proves the uncentered estimate in
+\eqref{eq:stationary-descent}.  Stationarity gives $\E Y=0$ from
+\eqref{eq:abstract-band-h} and $\E J^{(0)}=D\E Y=0$ from
+\eqref{eq:abstract-band-Y}.  Repeating the last product argument with
+$h-\E h$ proves the variance estimate.  The identities also show that
+$H>0$ is incompatible with either $B=0$ or $C=0$.
+\end{proof}
+
+We next record the size of a lower-frequency output band.
+
+\begin{lemma}[Output-band weight]\label{lem:output-band-weight}
+Fix $0<a<b<1$.  For $R>0$, let $\mathcal A_R^+$ contain one representative
+of each real Fourier plane $\{m,-m\}$ satisfying
+$aR\leq\abs{m}\leq bR$.  There are $0<c\leq C<\infty$ and $R_0\geq1$,
+depending only on $a,b$, such that, for $R\geq R_0$,
+\begin{equation}\label{eq:output-band-cardinality}
+cR^2\leq\#\mathcal A_R^+\leq CR^2
+\end{equation}
+and
+\begin{equation}\label{eq:output-band-weight}
+cR^6\leq\sum_{m\in\mathcal A_R^+}\abs{m}^4\leq CR^6.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The Euclidean annulus $aR\leq\abs{x}\leq bR$ has area
+$\pi(b^2-a^2)R^2$ and boundary length $2\pi(a+b)R$.  By
+Lemma~\ref{lem:sector-count}, it contains at least $cR^2$ nonzero lattice
+points when $R\geq R_0$.  It is contained in $[-bR,bR]^2$, so it contains
+at most $(2\lfloor bR\rfloor+1)^2\leq CR^2$ lattice points.  The origin is
+not in the annulus, and passing to one representative of each pair
+$\{m,-m\}$ therefore divides both counts by exactly two.  This proves
+\eqref{eq:output-band-cardinality}.  Finally,
+\begin{equation*}
+a^4R^4\#\mathcal A_R^+
+\leq\sum_{m\in\mathcal A_R^+}\abs{m}^4
+\leq b^4R^4\#\mathcal A_R^+,
+\end{equation*}
+which proves \eqref{eq:output-band-weight}.
+\end{proof}
+
+For such an $R$, define the real output space
+\begin{equation}\label{eq:output-band-space}
+\mathsf E_R
+=\bigoplus_{m\in\mathcal A_R^+}
+\operatorname{span}\{e_{m,1},e_{m,2}\},
+\qquad
+h_R=P_{\mathsf E_R}\omega.
+\end{equation}
+Let
+\begin{equation}\label{eq:band-drift-definition}
+N_R=P_{\mathsf E_R}\Q(\omega),
+\qquad
+D_R=\nu_LA|_{\mathsf E_R},
+\qquad
+Y_R=N_R-D_Rh_R.
+\end{equation}
+Collecting the component processes from
+\eqref{eq:semimartingale-h}--\eqref{eq:semimartingale-g} gives
+\eqref{eq:abstract-band-h}--\eqref{eq:abstract-band-g} in $\mathsf E_R$.
+Here $J_R^{(0)}$, $g_j^R$, $a_j^R$, and $c_{ij}^R$ denote the vectors of
+the corresponding real output components; superscripts are suppressed in
+the estimates below.
+This is a direct statement about the full equation: $\mathsf E_R$ is finite
+dimensional for fixed $L,R$, and the variational It\^o formula is applied
+componentwise before the finite sum is taken.
+
+Let $\delta_0$ denote the constant in
+Proposition~\ref{prop:forced-pairs}, and suppose $bR\leq\delta_0L$.
+Then orthogonality of the output Fourier planes,
+Lemma~\ref{lem:output-band-weight}, and
+Propositions~\ref{prop:hessian} and~\ref{prop:costs} give
+\begin{align}
+H_R
+&:=\sum_{i,j}\norm{c_{ij}}_{\mathsf E_R}^2
+=\sum_{m\in\mathcal A_R^+}\sum_{\theta=1}^2H_{m,\theta,L}
+\geq cR^6L^{-2},\label{eq:band-H-bound}\\
+B_R
+&:=\sum_j\E\norm{a_j}_{\mathsf E_R}^2
+\leq CR^6\nu_L^{-2},\label{eq:band-B-bound}\\
+C_R
+&:=\E\norm{J_R^{(0)}}_{\mathsf E_R}^2
+\leq CR^6\nu_L^{-3}L^2.
+\label{eq:band-C-bound}
+\end{align}
+Here the estimate for $H_R$ uses the lower fourth-moment bound in
+\eqref{eq:output-band-weight}, whereas those for $B_R$ and $C_R$ use its
+upper fourth-moment bound.
+No disjointness of the forced drivers across distinct outputs is required:
+the squared $\mathsf E_R$-norms in these three quantities are exact sums of
+the component squares.  Moreover,
+\begin{equation}\label{eq:band-damping-bound}
+\lambda_+(R)=\norm{D_R}\leq\nu_Lb^2R^2.
+\end{equation}
+Proposition~\ref{prop:stationary-descent} now yields
+\begin{align}
+\operatorname{Var}_{\mu_L}(h_R)
+&\geq c\min\left\{
+\nu_L^5R^2L^{-10},
+\nu_L^{17}R^6L^{-22}
+\right\}\nonumber\\
+&=c\nu_L^{17}R^6L^{-22}.
+\label{eq:band-observability-bound}
+\end{align}
+Indeed, the ratio of the second branch to the first is
+$\nu_L^{12}R^4L^{-12}\leq1$ for $0<\nu_L\leq1$ and $R\leq L$.
+Equation~\eqref{eq:band-observability-bound} is the bandwise observability
+estimate used in the main theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $0<a<b<1$ once and for all, and choose
+$0<\delta\leq\min\{1,\delta_0/b\}$.  Then every mode in $\mathsf E_R$ is covered by
+Proposition~\ref{prop:forced-pairs} whenever $R\leq\delta L$.  Given
+$1\leq K<L$, set
+\begin{equation}\label{eq:effective-output-scale}
+R_{L,K}=\min\{K,\delta L\}.
+\end{equation}
+The band $\mathsf E_{R_{L,K}}$ lies below the cutoff $K$.  If
+$R_{L,K}\geq R_0$, Proposition~\ref{prop:spectral-balance} and
+\eqref{eq:band-observability-bound} give
+\begin{align}
+F_L(K)
+&\geq\nu_L\E_{\mu_L}\norm{h_{R_{L,K}}}_2^2\nonumber\\
+&\geq\nu_L\operatorname{Var}_{\mu_L}(h_{R_{L,K}})
+\geq c\nu_L^{18}R_{L,K}^6L^{-22}.
+\label{eq:band-summed-flux}
+\end{align}
+Since $K<L$, one has $R_{L,K}\geq\delta K$.  Increasing $L_0$ ensures
+$\delta L\geq R_0$.  If $1\leq K<R_0$, apply
+Proposition~\ref{prop:stationary-descent} to either real coordinate of the
+primitive output $m=(1,0)$.  Propositions~\ref{prop:hessian} and
+\ref{prop:costs} give
+$F_L(K)\geq c\nu_L^{18}L^{-22}$, and the factor $K^6\leq R_0^6$ is absorbed
+into the constant.  This proves \eqref{eq:main-bound}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{thm:main} gives a scale-resolved polynomial floor for the inverse energy flux across the entire subforcing range, uniformly over the choice of invariant measure. Its mechanism is a quantitative bandwise bracket: nearly cancelling forced pairs generate deterministic second-order responses throughout a lower-frequency Fourier annulus, and the squared responses add without cancellation in the output Hilbert space. Damping-aware stationary observability converts this aggregate response into a band variance of order $K^6$ in the cutoff scale; since that band lies below the cutoff, the exact balance turns the resulting variance lower bound into the stated flux lower bound. Proposition~\ref{prop:spectral-evacuation} supplies a complementary global constraint: the energy and enstrophy balances prevent all injected energy from being dissipated beyond the outer edge of the forcing annulus. Together, these statements distinguish quantitative creation at separated lower modes from the global location of the stationary dissipation.
+
+The result remains quantitatively weaker than an order-one inverse flux. The evacuation alternative allows a fixed part of the dissipation to remain in the forcing annulus, while its low-frequency branch concerns the entire region immediately below that annulus and does not locate the dissipation at an algebraically separated cutoff. Likewise, the forced-pair mechanism is a direct high--high-to-low interaction and does not show that energy moves locally and successively through intermediate scales. Proposition~\ref{prop:downward-triad} and Corollary~\ref{cor:downward-atlas} show that uniformly coupled, logarithmic-depth downward routes are available in the Fourier interaction graph, but geometry alone does not control their signed stationary occupation. Nor does the present estimate establish constancy of the flux across a widening interval; by the exact balance, such constancy would require the viscous dissipation in every intervening band to vanish asymptotically.
+
+A natural next step is therefore a quantitative propagation estimate that retains the scale-resolved bracket response along a growing portion of the downward atlas. Combined with the compactness required by existing third-order-law results, such an estimate could lead to an inertial-range inverse-energy flux law~\cite{BedrossianEtAl2020}; nontrivial transfer may also be related to energy accumulation near zero wavenumber~\cite{Dudley2024}. Even an order-one flux law would not by itself imply a $k^{-5/3}$ spectrum without additional locality or scaling information. The present theorem nevertheless establishes a robust starting point: directly on the full stationary equation, annular forcing creates quantitatively unavoidable inverse transfer across a growing family of subforcing scales.
+
+\appendix
+
+\section{Fixed-output and drift estimates}\label{app:cost-details}
+
+\subsection{Fixed-output Fourier bounds}\label{app:fixed-output-proof}
+
+\begin{lemma}\label{lem:fixed-output}
+If $p,q\in\Z^2\setminus\{0\}$ and $m=p+q\neq0$, then
+\begin{equation}\label{eq:beta-upper}
+\abs{\beta(p,q)}\leq\frac{2\abs{m}^2}{\abs{p}\abs{q}}.
+\end{equation}
+Consequently, for arbitrary Fourier sequences $v,w$,
+\begin{equation}\label{eq:DN-fixed-output}
+\abs{D\Q_m(w)[v]}
+\leq C\abs{m}^2
+\norm{v}_{\dot H^{-1}}\norm{w}_{\dot H^{-1}},
+\end{equation}
+and
+\begin{equation}\label{eq:N-fixed-output}
+\abs{\Q_m(w)}
+\leq C\abs{m}^2\norm{w}_{\dot H^{-1}}^2.
+\end{equation}
+For each fixed $m$, the polarized form also satisfies
+\begin{equation}\label{eq:mixed-fixed-output}
+\abs{D\Q_m(x)[v]}
+\leq C_m\norm{x}_2\norm{v}_{\dot H^{-2}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $q=m-p$,
+\begin{equation}\label{eq:wedge-reduction}
+p\wedge q=p\wedge m,
+\end{equation}
+and
+\begin{equation}\label{eq:beta-factorization}
+\abs{\beta(p,q)}
+=\frac{\abs{p\wedge m}\,
+\bigl|\abs{p}^2-\abs{q}^2\bigr|}
+{\abs{p}^2\abs{q}^2}.
+\end{equation}
+Since also $\abs{q\wedge m}=\abs{p\wedge q}$,
+\begin{equation}\label{eq:wedge-minimum}
+\abs{p\wedge q}
+\leq\min\{\abs{p},\abs{q}\}\abs{m}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:length-difference}
+\bigl|\abs{p}^2-\abs{q}^2\bigr|
+\leq\abs{m}(\abs{p}+\abs{q})
+\leq2\max\{\abs{p},\abs{q}\}\abs{m},
+\end{equation}
+which proves \eqref{eq:beta-upper}. The derivative of the fixed output coefficient is, up to a universal real-basis constant,
+\begin{equation}\label{eq:DN-convolution}
+D\Q_m(w)[v]=\sum_{p+q=m}\beta(p,q)v_pw_q.
+\end{equation}
+Using \eqref{eq:beta-upper} and Cauchy--Schwarz in the convolution sum proves \eqref{eq:DN-fixed-output}; taking $v=w$ gives \eqref{eq:N-fixed-output}. Finally, for fixed $m$ the relation $p+q=m$ implies
+\begin{equation}\label{eq:beta-Hminus2}
+\abs{\beta(p,q)}
+\leq C_m\min\{\abs{p}^{-2},\abs{q}^{-2}\}.
+\end{equation}
+Indeed, this follows from \eqref{eq:beta-factorization} when
+$\min\{\abs{p},\abs{q}\}\geq2\abs{m}$, while the remaining set of pairs is
+finite. A final Cauchy--Schwarz estimate in \eqref{eq:DN-convolution} proves
+\eqref{eq:mixed-fixed-output}.
+\end{proof}
+
+Let $u_X=-\nabla^\perp A^{-1}X$. Since $\Q(X)=-\nabla\cdot(u_XX)$,
+\begin{equation}\label{eq:Q-Hminus1-first}
+\norm{\Q(X)}_{\dot H^{-1}}
+\leq\norm{u_XX}_2
+\leq\norm{u_X}_\infty z^{1/2}.
+\end{equation}
+The Agmon inequality and the Biot--Savart law give
+\begin{equation}\label{eq:Agmon-Biot}
+\norm{u_X}_\infty^2
+\leq C\norm{u_X}_2\norm{u_X}_{H^2}
+\leq Ce^{1/2}p^{1/2}.
+\end{equation}
+Thus
+\begin{equation}\label{eq:Q-Hminus1}
+\norm{\Q(X)}_{\dot H^{-1}}^2
+\leq Ce^{1/2}p^{1/2}z,
+\end{equation}
+and Proposition~\ref{prop:moment-chain} implies
+\begin{equation}\label{eq:mean-Q-Hminus1}
+\E\norm{\Q(X)}_{\dot H^{-1}}^2
+\leq C(\E ep)^{1/2}(\E z^2)^{1/2}
+\leq CL^{5/3}.
+\end{equation}
+
+\subsection{Proof of the drift-cost bounds}\label{app:cost-proof}
+
+We retain the output dependence throughout the calculation.  Constants in
+this subsection are uniform for $0<\abs{m}\leq\delta L$.  Differentiating the
+quadratic coefficient $N_{m,\theta}$ in a forced real coordinate $j$ leaves
+only the Fourier planes with wavevectors $q=m\pm j$.  After including the
+noise amplitude in $\mathsf X_j$, the resulting linear functional has the
+form
+\begin{equation}\label{eq:g-linear}
+g_j=\sum_{q\in\{m+j,m-j\}}c_{j,q}\omega_q,
+\qquad
+\abs{c_{j,q}}\leq C\frac{\abs{m}^2}{L^2},
+\qquad
+\abs{q}\asymp L.
+\end{equation}
+Terms absent for a particular real phase are simply assigned coefficient
+zero.  The coefficient estimate follows from
+\eqref{eq:beta-upper}, because $\abs{j}\asymp\abs{q}\asymp L$ and
+$\sigma_{j,L}\asymp1$.  The maps $j\mapsto m\pm j$ have bounded
+multiplicity.  Consequently,
+\begin{align}
+G_{m,L}
+&\leq C\frac{\abs{m}^4}{L^4}
+\E_{\mu_L}\sum_{\abs{q}\asymp L}\abs{\omega_q}^2\nonumber\\
+&\leq C\abs{m}^4\nu_L^{-1}L^{-4},
+\label{eq:G-direct}
+\end{align}
+where the last inequality uses the stationary enstrophy balance
+$\nu_L\E\norm{\omega}_2^2=\varepsilon_0$.  This proves
+\eqref{eq:G-bound}.
+
+Because $g_j$ is linear, its drift is obtained by applying the same
+functional to the drift of the equation:
+\begin{equation}\label{eq:coordinate-drift}
+a_j=Dg_j[b_L]
+=\sum_{q\in\{m+j,m-j\}}c_{j,q}
+\bigl(\Q_q(\omega)-\nu_L\abs{q}^2\omega_q\bigr).
+\end{equation}
+Bounded multiplicity and Cauchy--Schwarz give
+\begin{equation}\label{eq:B-reduction}
+B_{m,L}\leq C\frac{\abs{m}^4}{L^4}
+\sum_{\abs{q}\asymp L}
+\E\abs{\Q_q(\omega)-\nu_L\abs{q}^2\omega_q}^2.
+\end{equation}
+For every sequence supported in this shell,
+\begin{equation}\label{eq:Q-shell-Hminus1}
+\sum_{\abs{q}\asymp L}\abs{\Q_q(\omega)}^2
+\leq CL^2\norm{\Q(\omega)}_{\dot H^{-1}}^2.
+\end{equation}
+Since $\omega=\nu_L^{-1/2}X$ and $\Q$ is quadratic,
+$\Q(\omega)=\nu_L^{-1}\Q(X)$.  The Euler part of
+\eqref{eq:B-reduction} is therefore, by
+\eqref{eq:mean-Q-Hminus1},
+\begin{equation}\label{eq:B-Euler}
+C\abs{m}^4L^{-2}\nu_L^{-2}
+\E\norm{\Q(X)}_{\dot H^{-1}}^2
+\leq C\abs{m}^4\nu_L^{-2}L^{-1/3}.
+\end{equation}
+The viscous part is
+\begin{align}
+C\frac{\abs{m}^4}{L^4}\nu_L^2L^4
+\E\norm{\omega}_2^2
+&\leq C\abs{m}^4\nu_L.
+\label{eq:B-viscous}
+\end{align}
+Together these estimates prove \eqref{eq:B-coarse}.
+
+It remains to estimate the acceleration $J^{(0)}$.  Its definition and the
+quadraticity of $N=N_{m,\theta}$ give
+\begin{equation}\label{eq:J0-decomposition}
+J^{(0)}
+=DN(\omega)[\Q(\omega)]
+-\nu_LDN(\omega)[A\omega]
++\frac12\sum_{j\in\mathcal D_L}D^2N[\xi_j,\xi_j].
+\end{equation}
+The It\^o correction in \eqref{eq:J0-decomposition} vanishes.  Indeed, two
+derivatives in the same real Fourier plane can only produce wavevectors
+$0$ and $\pm2j$, whereas $0<\abs{m}\leq\delta L<L\leq\abs{j}$.
+
+For the Euler part, \eqref{eq:DN-fixed-output} and
+\eqref{eq:Q-Hminus1} yield
+\begin{align}
+\E\abs{DN(\omega)[\Q(\omega)]}^2
+&\leq C\abs{m}^4\nu_L^{-3}
+\E(e^{3/2}p^{1/2}z)\nonumber\\
+&\leq C\abs{m}^4\nu_L^{-3}
+(\E e^2p)^{1/2}(\E ez^2)^{1/2}\nonumber\\
+&\leq C\abs{m}^4\nu_L^{-3}L^2.
+\label{eq:J-Euler}
+\end{align}
+The viscous derivative can be estimated without a coefficient-by-coefficient
+expansion.  Applying \eqref{eq:DN-fixed-output} with $v=A X$ and $w=X$
+gives
+\begin{equation}\label{eq:J-viscous-pointwise}
+\abs{DN(X)[AX]}
+\leq C\abs{m}^2
+\norm{X}_{\dot H^{-1}}\norm{AX}_{\dot H^{-1}}
+=C\abs{m}^2e^{1/2}p^{1/2}.
+\end{equation}
+By homogeneity,
+$\nu_LDN(\omega)[A\omega]=DN(X)[AX]$; hence
+\begin{equation}\label{eq:J-viscous}
+\E\abs{\nu_LDN(\omega)[A\omega]}^2
+\leq C\abs{m}^4\E(ep)
+\leq C\abs{m}^4L^2.
+\end{equation}
+Equations \eqref{eq:J0-decomposition}--\eqref{eq:J-viscous} prove
+\eqref{eq:C-coarse}.
+
+For later localization we also record a bound on the complete output drift.
+The estimate \eqref{eq:N-fixed-output}, $\E e^2\leq C$, and
+$\nu_L\E\abs{h}^2\leq\varepsilon_0$ imply
+\begin{equation}\label{eq:Y-L2}
+\E\abs{Y}^2
+\leq C\abs{m}^4\left(\nu_L^{-2}+\nu_L\right).
+\end{equation}
+This term is deliberately absent from $C_{m,L}$: in the semimartingale for
+$Y$ it appears as the explicit damping $-\lambda_mY$, which is retained with
+its sign in the stationary identity \eqref{eq:second-stationary-identity}.
+
+\subsection{Power ledger}\label{app:power-ledger}
+
+We collect the parameter bookkeeping in the bandwise form used in the main
+proof.  Three logically different scales enter: the forcing wavenumber $L$,
+the output-band scale $R$, and the inverse viscosity $\nu_L^{-1}$.
+Suppressing constants depending only on the fixed forcing normalization and
+annulus width, the inputs to Proposition~\ref{prop:stationary-descent} are
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+quantity & estimate & $R$ power & $\nu_L$ power & $L$ power\\
+\midrule
+$H_R$ & lower bound & $6$ & $0$ & $-2$\\
+$B_R$ & upper bound & $6$ & $-2$ & $0$\\
+$C_R$ & upper bound & $6$ & $-3$ & $2$\\
+$\lambda_+(R)$ & upper bound & $2$ & $1$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The direction of each inequality is compatible with the descent estimate:
+$H$ occurs with a positive power, whereas $B$, $C$, and $\lambda_+$ occur
+with negative powers.  The first branch of
+\eqref{eq:stationary-descent} therefore has ledger
+\begin{align}
+H_R^4B_R^{-2}\lambda_+(R)^{-2}C_R^{-1}
+&\gtrsim
+(R^6L^{-2})^4
+(R^6\nu_L^{-2})^{-2}
+(\nu_LR^2)^{-2}
+(R^6\nu_L^{-3}L^2)^{-1}\nonumber\\
+&=\nu_L^5R^2L^{-10}.
+\label{eq:appendix-damping-ledger}
+\end{align}
+The second branch gives
+\begin{align}
+H_R^8B_R^{-4}C_R^{-3}
+&\gtrsim
+(R^6L^{-2})^8
+(R^6\nu_L^{-2})^{-4}
+(R^6\nu_L^{-3}L^2)^{-3}\nonumber\\
+&=\nu_L^{17}R^6L^{-22}.
+\label{eq:appendix-nonlinear-ledger}
+\end{align}
+For $\nu_L\leq1$ and $R\leq L$, the ratio of
+\eqref{eq:appendix-nonlinear-ledger} to
+\eqref{eq:appendix-damping-ledger} is bounded by
+\begin{equation}\label{eq:branch-comparison-ledger}
+\nu_L^{12}R^4L^{-12}\leq L^{-8}\leq1.
+\end{equation}
+Thus the nonlinear branch is the uniform one used in the theorem.  The
+$R^6$ factor already contains both the $R^4$ response weight and the
+$O(R^2)$ output multiplicity.  The exact balance contributes one additional
+factor of $\nu_L$:
+\begin{equation}\label{eq:final-band-ledger}
+\nu_L\times\nu_L^{17}R^6L^{-22}
+\gtrsim\nu_L^{18}K^6L^{-22}.
+\end{equation}
+Here $R=R_{L,K}\gtrsim K$ as in \eqref{eq:effective-output-scale}.
+This ledger also shows where improvements can enter.  Sharper stationary
+moments improve $B$ or $C$, while a stronger interpolation step reduces the
+high powers with which those costs are used.  None of these refinements
+changes the geometric origin of the $K^6$ factor.
+
+\section{Direct It\^o justification on the full equation}\label{app:ito-details}
+
+This appendix verifies the component semimartingale identities used in
+Section~\ref{sec:proof-main} without introducing a Galerkin dynamics.  Fix
+$L$, an output $m$ with $0<\abs{m}\leq\delta L$, and one real phase.  All
+statements below concern the stationary solution of the full equation; the
+finite output-band identity follows by collecting these components.
+
+\medskip\noindent\textit{Variational setting.}
+Under the curl--Biot--Savart identification, assertions~(i)--(ii) of
+\cite[Theorem 2.4.6]{KuksinShirikyan2012} give, for every $T>0$, the Gelfand
+triple
+\begin{equation}\label{eq:gelfand-triple}
+V=L^2_0(\T^2)
+\subset\mathcal H=\dot H^{-1}(\T^2)
+\subset V^\ast=\dot H^{-2}(\T^2),
+\end{equation}
+and
+\begin{equation}\label{eq:solution-regularity}
+\omega\in C([0,T];\mathcal H)\cap L^2(0,T;V)
+\qquad\text{almost surely},
+\end{equation}
+while
+\begin{equation}\label{eq:drift-regularity}
+b_L(\omega)\in L^2(0,T;V^\ast)
+\qquad\text{almost surely}.
+\end{equation}
+Thus the full vorticity solution satisfies Condition~7.7.4 of
+\cite{KuksinShirikyan2012} for the triple \eqref{eq:gelfand-triple}.
+
+Let $B_{m,\theta}$ denote the symmetric bilinear form obtained by polarizing
+$N_{m,\theta}$. Lemma~\ref{lem:fixed-output} gives
+\begin{equation}\label{eq:two-fixed-output-bounds}
+\abs{B_{m,\theta}(x,y)}
+\leq C\abs{m}^2
+\norm{x}_{\dot H^{-1}}\norm{y}_{\dot H^{-1}},
+\qquad
+\abs{B_{m,\theta}(x,v)}
+\leq C_m\norm{x}_2\norm{v}_{\dot H^{-2}}.
+\end{equation}
+The first inequality makes $N_{m,\theta}$ a twice continuously differentiable
+quadratic functional on $\mathcal H$, with derivatives uniformly continuous
+on bounded sets. The second gives
+\begin{equation}\label{eq:derivative-Vstar}
+\abs{DN_{m,\theta}(x)[v]}
+\leq C_m\norm{x}_V\norm{v}_{V^\ast},
+\qquad x\in V,\quad v\in V^\ast,
+\end{equation}
+and the corresponding continuity under strong convergence in $V$.
+Consequently, $N_{m,\theta}$ satisfies conditions~(i)--(ii) of
+\cite[Theorem 7.7.5]{KuksinShirikyan2012}.
+
+\medskip\noindent\textit{Observable identities.}
+We apply the variational It\^o formula to $N_{m,\theta}$, not to the full
+drift $Y=N_{m,\theta}-\lambda_mh$.  Testing the weak vorticity equation
+against the smooth Fourier basis function defining $h$ gives
+\begin{equation}\label{eq:weak-h-identity}
+h_t-h_0=\int_0^tY_s\,\dd s,
+\end{equation}
+because the output plane is disjoint from the forcing.  The variational
+It\^o formula gives
+\begin{align}
+N_{m,\theta}(\omega_t)-N_{m,\theta}(\omega_0)
+={}&\int_0^t\left(
+DN_{m,\theta}(\omega_s)[b_L(\omega_s)]
++\frac12\sum_jD^2N_{m,\theta}[\xi_j,\xi_j]
+\right)\dd s\nonumber\\
+&+\sum_j\int_0^t
+DN_{m,\theta}(\omega_s)[\xi_j]\,\dd W_s^j.
+\label{eq:variational-N-identity}
+\end{align}
+Subtracting $\lambda_m$ times \eqref{eq:weak-h-identity} from
+\eqref{eq:variational-N-identity} gives exactly
+\eqref{eq:semimartingale-Y}; in particular, the output damping appears as
+$-\lambda_mY$ and not as part of $J^{(0)}$.
+
+For each $j$, the functional
+$g_j=DN_{m,\theta}[\xi_j]$ is a finite linear combination of the coordinates
+$m\pm j$.  Testing the weak equation against these finitely many smooth
+modes gives
+\begin{equation}\label{eq:integrated-g-identity}
+g_j(t)-g_j(0)
+=\int_0^ta_j(s)\,\dd s
++\sum_i c_{ij}W_t^i,
+\qquad
+c_{ij}=D^2N_{m,\theta}[\xi_i,\xi_j],
+\end{equation}
+which is \eqref{eq:semimartingale-g}.  Notice that $c_{ij}$ is deterministic:
+the second derivative of a quadratic functional is independent of the
+state.  All Brownian sums are finite for each $L$.
+
+\medskip\noindent\textit{Localization and stationary limits.}
+The estimates \eqref{eq:G-bound}, \eqref{eq:B-coarse},
+\eqref{eq:C-coarse}, and \eqref{eq:Y-L2} show that
+\begin{equation}\label{eq:observable-L2-list}
+h,Y,J^{(0)}\in L^2(\mu_L),
+\qquad
+\sum_j\norm{g_j}_{L^2(\mu_L)}^2<\infty,
+\qquad
+\sum_j\norm{a_j}_{L^2(\mu_L)}^2<\infty.
+\end{equation}
+These bounds remove the stopping in \eqref{eq:variational-N-identity}; see
+also \cite[Corollary 7.7.6]{KuksinShirikyan2012}.  For completeness, the
+three stationary identities can be recovered without placing the
+unbounded polynomials in a generator domain.  Choose a smooth odd saturated
+function $\rho$ such that $\rho(r)=r$ for $\abs r\leq1$, $\rho$ is constant
+on each of the rays $(-\infty,-2]$ and $[2,\infty)$,
+$\abs{\rho'}\leq1$, and $\abs{\rho(r)}\leq\abs r$.  Set
+$\rho_n(r)=n\rho(r/n)$.  Then, pointwise,
+\begin{equation}\label{eq:rho-truncation-properties}
+\rho_n(r)\to r,
+\qquad
+\rho_n'(r)\to1,
+\qquad
+\rho_n''(r)\to0,
+\end{equation}
+and, uniformly in $n,r$,
+\begin{equation}\label{eq:rho-truncation-domination}
+\abs{\rho_n(r)\rho_n'(r)}\leq\abs r,
+\qquad
+(\rho_n'(r))^2+\abs{\rho_n(r)\rho_n''(r)}\leq C.
+\end{equation}
+
+Apply the one-dimensional It\^o formula first to $\rho_n(g_j)^2$ and then
+to $\rho_n(Y)^2$.  Stationarity cancels the endpoint expectations and gives
+\begin{align}
+0={}&2\E[\rho_n(g_j)\rho_n'(g_j)a_j]\nonumber\\
+&+\sum_i\abs{c_{ij}}^2
+\E[(\rho_n'(g_j))^2+\rho_n(g_j)\rho_n''(g_j)],
+\label{eq:localized-gj-square}\\
+0={}&2\E[\rho_n(Y)\rho_n'(Y)(J^{(0)}-\lambda_mY)]\nonumber\\
+&+\sum_j\E\left[
+\bigl((\rho_n'(Y))^2+\rho_n(Y)\rho_n''(Y)\bigr)\abs{g_j}^2
+\right].
+\label{eq:localized-Y-square}
+\end{align}
+The bounds in \eqref{eq:observable-L2-list}, Cauchy--Schwarz, and
+\eqref{eq:rho-truncation-domination} provide integrable dominators; the
+Brownian sums are finite for fixed $L$.  Dominated convergence therefore
+gives
+\begin{equation}\label{eq:appendix-first-two-identities}
+H=-2\sum_j\E(g_ja_j),
+\qquad
+G=2\lambda_m\E Y^2-2\E(YJ^{(0)}).
+\end{equation}
+
+For the last identity, apply the product formula to $\rho_n(h)Y$.  There is
+no quadratic-covariation term because $h$ has finite variation.  Before
+passing to the limit, stationarity reads
+\begin{equation}\label{eq:localized-product-identity}
+0=\E\left[
+\rho_n'(h)Y^2+\rho_n(h)(J^{(0)}-\lambda_mY)
+\right].
+\end{equation}
+The same $L^2$ bounds and \eqref{eq:rho-truncation-properties}--
+\eqref{eq:rho-truncation-domination} justify dominated convergence, giving
+\begin{equation}\label{eq:appendix-product-identity}
+0=\E Y^2+\E(hJ^{(0)})-\lambda_m\E(hY).
+\end{equation}
+Applying the same localization to $h^2$ gives $\E(hY)=0$, and hence
+\eqref{eq:appendix-product-identity} is
+\eqref{eq:third-stationary-identity}.  Localizing the first moments in
+$\dd h=Y\,\dd t$ and
+$\dd Y=(J^{(0)}-\lambda_mY)\,\dd t+\sum_jg_j\,\dd W^j$ likewise gives
+$\E Y=\E J^{(0)}=0$, which justifies the centered version in
+Proposition~\ref{prop:stationary-descent}.  Only these finitely many
+observables are localized; neither the stochastic equation nor its
+invariant measure is truncated at any stage.
+
+For the band $\mathsf E_R$ in \eqref{eq:output-band-space}, the preceding
+construction is performed for its finitely many real coordinates and the
+identities are then summed.  Orthogonality of the Fourier basis turns these
+sums into the $\mathsf E_R$-norms in
+\eqref{eq:abstract-band-h}--\eqref{eq:abstract-band-g}.  The only new term
+is the nonconstant diagonal damping $D_R$.  Since
+$\dd h_R=Y_R\dd t$, stationarity of $\langle h_R,D_Rh_R\rangle$ gives
+\begin{equation}\label{eq:appendix-band-damping-orthogonality}
+\E\langle D_Rh_R,Y_R\rangle=0.
+\end{equation}
+This is precisely the cancellation used in
+\eqref{eq:band-orthogonality-identities}.  Thus the bandwise observability
+argument uses only finite-dimensional observables of the full solution, not
+a Galerkin approximation of the dynamics.
+
+\backmatter
+
+\section*{Declarations}
+
+\noindent\textbf{Funding.} Information to be supplied by the author.
+
+\noindent\textbf{Competing interests.} The author declares no competing interests.
+
+\noindent\textbf{Data availability.} No datasets were generated or analyzed for this theoretical study.
+
+\noindent\textbf{Code availability.} A symbolic audit script for the Fourier identities and exponent bookkeeping is supplied with the manuscript source.
+
+\noindent\textbf{Author contributions.} M.L. conceived the study, developed the analysis, and wrote the manuscript.
+
+\enlargethispage{\baselineskip}
+\bibliography{references}
+
+\end{document}
