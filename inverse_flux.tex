@@ -46,7 +46,7 @@
 
 \begin{document}
 
-\title[Lower Bounds for Inverse Energy Flux]{Polynomial Lower Bounds for Inverse Energy Flux\\
+\title[Power-Law Lower Bounds for Inverse Energy Flux]{Power-Law Lower Bounds for Inverse Energy Flux\\
 in Two-Dimensional Navier--Stokes Equations}
 
 \author*[1]{\fnm{Mou} \sur{Lin}}\email{mou.lin@mpcdf.mpg.de}
@@ -54,7 +54,7 @@ in Two-Dimensional Navier--Stokes Equations}
 \orgaddress{\street{Gie{\ss}enbachstra{\ss}e 2}, \city{Garching},
 \postcode{85748}, \country{Germany}}}
 
-\abstract{\unboldmath We prove scale-resolved polynomial lower bounds on the mean inverse energy flux for stationary solutions of the two-dimensional stochastic Navier--Stokes equations. The flow is posed on a fixed torus and driven by additive noise in a high-wavenumber annulus with fixed total energy injection. We show that, for all sufficiently large forcing wavenumbers \(L\), viscosities \(0<\nu_L\leq1\), and subforcing cutoffs \(1\leq K<L\), the inverse energy flux $F_L$ satisfies
+\abstract{\unboldmath We prove scale-resolved power-law lower bounds on the mean inverse energy flux for stationary solutions of the two-dimensional stochastic Navier--Stokes equations. The flow is posed on a fixed torus and driven by additive noise in a high-wavenumber annulus with fixed total energy injection. We show that, for all sufficiently large forcing wavenumbers \(L\), viscosities \(0<\nu_L\leq1\), and subforcing cutoffs \(1\leq K<L\), the inverse energy flux $F_L$ satisfies
 \[
 F_L(K)\gtrsim \nu_L^{18}K^6L^{-22},
 \]with no prescribed scaling relation among \(L\), \(K\), and \(\nu_L\). The proof is carried out directly for the full stochastic equation. Nearly cancelling pairs of forced modes generate an aggregate second-order bracket across an unforced output band, and a vector-valued stationary observability inequality converts this bracket into a quantitative band variance. The exact spectral balance then turns this variance estimate into a lower bound on inverse flux. A second consequence of the energy and enstrophy balances excludes dissipation solely above the forcing annulus. These results establish quantitative inverse transfer directly from the full stochastic dynamics, without phenomenological locality or constant-flux assumptions.}
@@ -80,7 +80,7 @@ The theory of invariant measures provides a different form of nondegeneracy. Und
 
 Controllability and Malliavin methods show that degenerate forcing can reach unforced Fourier modes through the quadratic nonlinearity; see Agrachev et al.~\cite{AgrachevEtAl2007}, Hairer and Mattingly~\cite{HairerMattingly2006}, and Mattingly and Pardoux~\cite{MattinglyPardoux2006}. In particular, one obtains smooth finite-dimensional densities and quantitative lower-tail estimates for the smallest eigenvalue of the Malliavin covariance in fixed systems. Bedrossian and Punshon-Smith~\cite{BedrossianPunshonSmith2024} recently used related Lie-algebraic nondegeneracy to prove positive Lyapunov exponents for sufficiently large stochastic Galerkin truncations. The constants and observed projections in these fixed-system results do not directly control a family in which the forcing scale diverges. What remains is a quantitative estimate that tracks the propagation of randomness from a moving forcing annulus to unforced lower scales.
 
-We prove a scale-resolved lower bound for stationary two-dimensional stochastic Navier--Stokes equations forced in a high-wavenumber annulus. The estimate is nonasymptotic in the viscosity and includes algebraically growing Reynolds numbers as a direct specialization. The argument is carried out directly on the full infinite-dimensional equation. Nearly cancelling forced pairs create an aggregate second-order response in a lower-frequency band; stationary observability and the exact spectral balance convert this response into inverse flux. We also derive a two-invariant spectral evacuation alternative.
+We prove a scale-resolved power-law lower bound for stationary two-dimensional stochastic Navier--Stokes equations forced in a high-wavenumber annulus. The estimate is nonasymptotic in the viscosity and includes algebraically growing Reynolds numbers as a direct specialization. The argument is carried out directly on the full infinite-dimensional equation. Nearly cancelling forced pairs create an aggregate second-order response in a lower-frequency band; stationary observability and the exact spectral balance convert this response into inverse flux. We also derive a two-invariant spectral evacuation alternative.
 
 Section~\ref{sec:setup} introduces the model, balance laws, and main theorem. Section~\ref{sec:geometry} develops the transfer geometry, while Section~\ref{sec:moments} establishes the stationary moment bounds. Sections~\ref{sec:costs} and~\ref{sec:proof-main} prove the bandwise flux estimate, and Section~\ref{sec:discussion} discusses the relation to a constant-flux inverse cascade. Technical estimates and the infinite-dimensional It\^o justification are deferred to the appendices.
 
@@ -308,7 +308,7 @@ uniform, scale-resolved lower bound at every such cutoff.
 The quantitative estimate is first stated without prescribing a relation
 between viscosity and forcing wavenumber.
 
-\begin{theorem}[Scale-resolved polynomial lower bound]\label{thm:main}
+\begin{theorem}[Scale-resolved power-law lower bound]\label{thm:main}
 Fix $\varepsilon_0>0$ and $\Lambda>1$. There exist $c>0$ and $L_0\geq2$,
 depending only on these parameters, such that the following holds.  For
 every integer $L\geq L_0$, every viscosity $0<\nu_L\leq1$, every invariant
@@ -322,7 +322,7 @@ F_L(K)
 \end{equation}
 \end{theorem}
 
-Thus the power law in the theorem is not created by a distinguished curve in
+Thus the power-law bound in the theorem is not created by a distinguished curve in
 parameter space.  It is a three-parameter estimate in $L$, $K$, and
 $\nu_L^{-1}$.  The commonly used algebraic scaling follows immediately.
 
@@ -1135,7 +1135,7 @@ Final cutoff flux
 
 \section{Discussion}\label{sec:discussion}
 
-Theorem~\ref{thm:main} gives a scale-resolved polynomial floor for the inverse energy flux across the entire subforcing range, uniformly over the choice of invariant measure. Its mechanism is a quantitative bandwise bracket: nearly cancelling forced pairs generate deterministic second-order responses throughout a lower-frequency Fourier annulus, and the squared responses add without cancellation in the output Hilbert space. Damping-aware stationary observability converts this aggregate response into a band variance of order $K^6$ in the cutoff scale; since that band lies below the cutoff, the exact balance turns the resulting variance lower bound into the stated flux lower bound. Proposition~\ref{prop:spectral-evacuation} supplies a complementary global constraint: the energy and enstrophy balances prevent all injected energy from being dissipated beyond the outer edge of the forcing annulus. Together, these statements distinguish quantitative creation at separated lower modes from the global location of the stationary dissipation.
+Theorem~\ref{thm:main} gives a scale-resolved power-law lower bound for the inverse energy flux across the entire subforcing range, uniformly over the choice of invariant measure. Its mechanism is a quantitative bandwise bracket: nearly cancelling forced pairs generate deterministic second-order responses throughout a lower-frequency Fourier annulus, and the squared responses add without cancellation in the output Hilbert space. Damping-aware stationary observability converts this aggregate response into a band variance of order $K^6$ in the cutoff scale; since that band lies below the cutoff, the exact balance turns the resulting variance lower bound into the stated flux lower bound. Proposition~\ref{prop:spectral-evacuation} supplies a complementary global constraint: the energy and enstrophy balances prevent all injected energy from being dissipated beyond the outer edge of the forcing annulus. Together, these statements distinguish quantitative creation at separated lower modes from the global location of the stationary dissipation.
 
 The result remains quantitatively weaker than an order-one inverse flux. The evacuation alternative allows a fixed part of the dissipation to remain in the forcing annulus, while its low-frequency branch concerns the entire region immediately below that annulus and does not locate the dissipation at an algebraically separated cutoff. Likewise, the forced-pair mechanism is a direct high--high-to-low interaction and does not show that energy moves locally and successively through intermediate scales. Nor does the present estimate establish constancy of the flux across a widening interval; by the exact balance, such constancy would require the viscous dissipation in every intervening band to vanish asymptotically.
 
