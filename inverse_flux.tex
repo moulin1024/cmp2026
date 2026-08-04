@@ -349,13 +349,13 @@ dimensionless Reynolds number is proportional to $\nu_L^{-1}$; hence
 \eqref{eq:parameter-family} describes algebraic Reynolds-number growth.
 The numerical exponents in \eqref{eq:main-bound}--\eqref{eq:algebraic-cutoff-corollary} carry no particular physical significance. They are convenient explicit outputs of the estimates below and can be improved by sharpening the individual bounds. The substantive conclusions are that the exponent is finite and that the lower bound resolves the growth of the cumulative flux as the cutoff moves through the subforcing range.
 
-Figure~\ref{fig:proof-architecture} summarizes the argument.
-\begin{figure}[!ht]
-\centering
-\resizebox{0.76\linewidth}{!}{\input{figures/proof_architecture_tikz.tex}}
-\caption{Proof architecture. Forced-mode geometry and stationary moment estimates control the aggregate bracket and drift costs on a lower-frequency output band. A vector-valued observability inequality produces band variance, which the exact balance converts into the scale-resolved flux bound.}
-\label{fig:proof-architecture}
-\end{figure}
+% Figure~\ref{fig:proof-architecture} summarizes the overall proof architecture.
+% \begin{figure}[!ht]
+% \centering
+% \resizebox{0.76\linewidth}{!}{\input{figures/proof_architecture_tikz.tex}}
+% \caption{Proof architecture. Forced-mode geometry and stationary moment estimates control the aggregate bracket and drift costs on a lower-frequency output band. A vector-valued observability inequality produces band variance, which the exact balance converts into the scale-resolved flux bound.}
+% \label{fig:proof-architecture}
+% \end{figure}
 
 \section{Second-order transfer geometry}\label{sec:geometry}
 
@@ -785,7 +785,7 @@ In particular, no unknown low-frequency quantity is used.
 \begin{proof}
 Since the noise is finite rank and spatially smooth, the stationary
 higher-Sobolev estimates
-\cite[Proposition 2.4.12 and Exercise 2.5.8]{KuksinShirikyan2012}
+\cite[Proposition 2.4.12]{KuksinShirikyan2012}
 give, for each fixed $L$ and $\nu_L>0$, finite moments of every polynomial
 Sobolev observable used below.  We use these qualitative bounds only to
 remove smooth localizations; their constants do not enter any of the uniform
@@ -1209,6 +1209,19 @@ Theorem~\ref{thm:main} gives a scale-resolved polynomial floor for the inverse e
 The result remains quantitatively weaker than an order-one inverse flux. The evacuation alternative allows a fixed part of the dissipation to remain in the forcing annulus, while its low-frequency branch concerns the entire region immediately below that annulus and does not locate the dissipation at an algebraically separated cutoff. Likewise, the forced-pair mechanism is a direct high--high-to-low interaction and does not show that energy moves locally and successively through intermediate scales. Proposition~\ref{prop:downward-triad} and Corollary~\ref{cor:downward-atlas} show that uniformly coupled, logarithmic-depth downward routes are available in the Fourier interaction graph, but geometry alone does not control their signed stationary occupation. Nor does the present estimate establish constancy of the flux across a widening interval; by the exact balance, such constancy would require the viscous dissipation in every intervening band to vanish asymptotically.
 
 A natural next step is therefore a quantitative propagation estimate that retains the scale-resolved bracket response along a growing portion of the downward atlas. Combined with the compactness required by existing third-order-law results, such an estimate could lead to an inertial-range inverse-energy flux law~\cite{BedrossianEtAl2020}; nontrivial transfer may also be related to energy accumulation near zero wavenumber~\cite{Dudley2024}. Even an order-one flux law would not by itself imply a $k^{-5/3}$ spectrum without additional locality or scaling information. The present theorem nevertheless establishes a robust starting point: directly on the full stationary equation, annular forcing creates quantitatively unavoidable inverse transfer across a growing family of subforcing scales.
+
+\section*{Declarations}
+
+\noindent\textbf{Funding.} The work carried out in this paper is funded by the EuroHPC Joint
+Undertaking (JU) (101083261 Plasma-PEPSC) .
+
+\noindent\textbf{Competing interests.} The author declares no competing interests.
+
+\noindent\textbf{Data availability.} No datasets were generated or analyzed for this theoretical study.
+
+\noindent\textbf{Code availability.} A symbolic audit script for the Fourier identities and exponent bookkeeping is supplied as supplement materials.
+
+\noindent\textbf{Author contributions.} M.L. conceived the study, developed the analysis, and wrote the manuscript. AI tools (Codex 5.6 Sol) are used for proofreading and generation of symbolic Sympy audit scripts.
 
 \appendix
 
@@ -1669,18 +1682,6 @@ argument uses only finite-dimensional observables of the full solution, not
 a Galerkin approximation of the dynamics.
 
 \backmatter
-
-\section*{Declarations}
-
-\noindent\textbf{Funding.} Information to be supplied by the author.
-
-\noindent\textbf{Competing interests.} The author declares no competing interests.
-
-\noindent\textbf{Data availability.} No datasets were generated or analyzed for this theoretical study.
-
-\noindent\textbf{Code availability.} A symbolic audit script for the Fourier identities and exponent bookkeeping is supplied with the manuscript source.
-
-\noindent\textbf{Author contributions.} M.L. conceived the study, developed the analysis, and wrote the manuscript.
 
 \enlargethispage{\baselineskip}
 \bibliography{references}
