@@ -62,7 +62,7 @@
 \begin{barticle}
 \bauthor{\bsnm{Kraichnan}, \binits{R.H.}}:
 \batitle{Inertial ranges in two-dimensional turbulence}.
-\bjtitle{Physics of Fluids}
+\bjtitle{Phys. Fluids}
 \bvolume{10}(\bissue{7}),
 \bfpage{1417}--\blpage{1423}
 (\byear{1967})
@@ -75,7 +75,7 @@
 \begin{barticle}
 \bauthor{\bsnm{Leith}, \binits{C.E.}}:
 \batitle{Diffusion approximation for two-dimensional turbulence}.
-\bjtitle{Physics of Fluids}
+\bjtitle{Phys. Fluids}
 \bvolume{11},
 \bfpage{671}--\blpage{672}
 (\byear{1968})
@@ -89,7 +89,7 @@
 \bauthor{\bsnm{Batchelor}, \binits{G.K.}}:
 \batitle{Computation of the energy spectrum in homogeneous two-dimensional
   turbulence}.
-\bjtitle{Physics of Fluids}
+\bjtitle{Phys. Fluids}
 \bvolume{12},
 \bfpage{233}--\blpage{239}
 (\byear{1969})
@@ -105,7 +105,7 @@
 \bauthor{\bsnm{Musacchio}, \binits{S.}}:
 \batitle{Evidence for the double cascade scenario in two-dimensional
   turbulence}.
-\bjtitle{Physical Review E}
+\bjtitle{Phys. Rev. E}
 \bvolume{82},
 \bfpage{016307}
 (\byear{2010})
@@ -124,7 +124,7 @@
 \bauthor{\bsnm{Brodie}, \binits{K.L.}}:
 \batitle{Two-dimensional inverse energy cascade in a laboratory surf zone for
   varying wave directional spread}.
-\bjtitle{Physics of Fluids}
+\bjtitle{Phys. Fluids}
 \bvolume{35},
 \bfpage{125140}
 (\byear{2023})
@@ -138,7 +138,7 @@
 \bauthor{\bsnm{Boffetta}, \binits{G.}},
 \bauthor{\bsnm{Ecke}, \binits{R.E.}}:
 \batitle{Two-dimensional turbulence}.
-\bjtitle{Annual Review of Fluid Mechanics}
+\bjtitle{Annu. Rev. Fluid Mech.}
 \bvolume{44},
 \bfpage{427}--\blpage{451}
 (\byear{2012})
@@ -157,7 +157,7 @@
 \bauthor{\bsnm{Shukla}, \binits{V.}}:
 \batitle{Equivalence of nonequilibrium ensembles: Two-dimensional turbulence
   with a dual cascade}.
-\bjtitle{Physical Review E}
+\bjtitle{Phys. Rev. E}
 \bvolume{108},
 \bfpage{015102}
 (\byear{2023})
@@ -174,7 +174,7 @@
 \bauthor{\bsnm{M{\"u}ller}, \binits{W.-C.}}:
 \batitle{Coherent structure detection and the inverse cascade mechanism in
   two-dimensional navier--stokes turbulence}.
-\bjtitle{Journal of Fluid Mechanics}
+\bjtitle{J. Fluid Mech.}
 \bvolume{963},
 \bfpage{28}
 (\byear{2023})
@@ -192,7 +192,7 @@
 \bauthor{\bsnm{Knobloch}, \binits{E.}}:
 \batitle{Spontaneous suppression of inverse energy cascade in
   instability-driven 2-d turbulence}.
-\bjtitle{Journal of Fluid Mechanics}
+\bjtitle{J. Fluid Mech.}
 \bvolume{952},
 \bfpage{4}
 (\byear{2022})
@@ -208,7 +208,7 @@
 \bauthor{\bsnm{Gallet}, \binits{B.}}:
 \batitle{Effective transport by 2d turbulence: Vortex-gas theory vs.
   scale-invariant inverse cascade}.
-\bjtitle{Physical Review Letters}
+\bjtitle{Phys. Rev. Lett.}
 \bvolume{134},
 \bfpage{074101}
 (\byear{2025})
@@ -226,7 +226,7 @@
 \batitle{Exploring two dimensional turbulent properties in anisotropic and
   disordered fourier space: Insights into inverse cascades and universal
   superdiffusion from randomly sampled triadic interaction}.
-\bjtitle{Physical Review Fluids}
+\bjtitle{Phys. Rev. Fluids}
 (\byear{2026})
 \doiurl{10.1103/sypq-3gkl} .
 \bcomment{Accepted 14 July 2026}
@@ -267,7 +267,7 @@
 \bauthor{\bsnm{Bernard}, \binits{D.}}:
 \batitle{Three-point velocity correlation functions in two-dimensional forced
   turbulence}.
-\bjtitle{Physical Review E}
+\bjtitle{Phys. Rev. E}
 \bvolume{60},
 \bfpage{6184}--\blpage{6187}
 (\byear{1999})
@@ -284,7 +284,7 @@
 \bauthor{\bsnm{Weber}, \binits{F.}}:
 \batitle{Sufficient conditions for dual cascade flux laws in the stochastic 2d
   navier--stokes equations}.
-\bjtitle{Archive for Rational Mechanics and Analysis}
+\bjtitle{Arch. Ration. Mech. Anal.}
 \bvolume{237},
 \bfpage{103}--\blpage{145}
 (\byear{2020})
@@ -314,7 +314,7 @@
 \bauthor{\bsnm{Pakzad}, \binits{A.}}:
 \batitle{On the zeroth law of turbulence for the stochastically forced
   navier--stokes equations}.
-\bjtitle{Discrete and Continuous Dynamical Systems -- B}
+\bjtitle{Discrete Contin. Dyn. Syst. Ser. B}
 \bvolume{27}(\bissue{9}),
 \bfpage{5181}--\blpage{5203}
 (\byear{2022})
@@ -329,7 +329,7 @@
 \bauthor{\bsnm{Kumar}, \binits{A.}},
 \bauthor{\bsnm{Pakzad}, \binits{A.}}:
 \batitle{Statistical estimates for 2d stochastic navier--stokes equations}.
-\bjtitle{Journal of Statistical Physics}
+\bjtitle{J. Stat. Phys.}
 \bvolume{192}(\bissue{10}),
 \bfpage{144}
 (\byear{2025})
@@ -359,7 +359,7 @@
 \bauthor{\bsnm{Shu}, \binits{C.-W.}}:
 \batitle{Effective equations and the inverse cascade theory for kolmogorov
   flows}.
-\bjtitle{Physics of Fluids A}
+\bjtitle{Phys. Fluids A}
 \bvolume{5}(\bissue{4}),
 \bfpage{998}--\blpage{1010}
 (\byear{1993})
@@ -373,7 +373,7 @@
 \bauthor{\bsnm{Kuksin}, \binits{S.B.}}:
 \batitle{On distribution of energy and vorticity for solutions of 2d
   navier--stokes equation with small viscosity}.
-\bjtitle{Communications in Mathematical Physics}
+\bjtitle{Commun. Math. Phys.}
 \bvolume{284}(\bissue{2}),
 \bfpage{407}--\blpage{424}
 (\byear{2008})
@@ -420,7 +420,7 @@ vol. \bseriesno{194}.
 \bauthor{\bsnm{Ferrari}, \binits{M.}}:
 \batitle{New a priori estimate for stochastic 2d navier--stokes equations with
   applications to invariant measure}.
-\bjtitle{Annali di Matematica Pura ed Applicata}
+\bjtitle{Ann. Mat. Pura Appl.}
 \bvolume{204}(\bissue{3}),
 \bfpage{1019}--\blpage{1051}
 (\byear{2025})
@@ -435,7 +435,7 @@ vol. \bseriesno{194}.
 \bauthor{\bsnm{Hairer}, \binits{M.}},
 \bauthor{\bsnm{Zhao}, \binits{W.}}:
 \batitle{Ergodicity of 2d singular stochastic navier--stokes equations}.
-\bjtitle{Probability and Mathematical Physics}
+\bjtitle{Probab. Math. Phys.}
 \bvolume{6}(\bissue{3}),
 \bfpage{777}--\blpage{818}
 (\byear{2025})
@@ -466,8 +466,7 @@ vol. \bseriesno{194}.
 \bauthor{\bsnm{Shirikyan}, \binits{A.}}:
 \batitle{On finite-dimensional projections of distributions for solutions of
   randomly forced 2d navier--stokes equations}.
-\bjtitle{Annales de l'Institut Henri Poincar\'e, Probabilit\'es et
-  Statistiques}
+\bjtitle{Ann. Inst. Henri Poincar\'e Probab. Stat.}
 \bvolume{43}(\bissue{4}),
 \bfpage{399}--\blpage{415}
 (\byear{2007})
@@ -484,7 +483,7 @@ vol. \bseriesno{194}.
 \bauthor{\bsnm{Mattingly}, \binits{J.C.}}:
 \batitle{Ergodicity of the 2d navier--stokes equations with degenerate
   stochastic forcing}.
-\bjtitle{Annals of Mathematics}
+\bjtitle{Ann. Math.}
 \bvolume{164}(\bissue{3}),
 \bfpage{993}--\blpage{1032}
 (\byear{2006})
@@ -499,7 +498,7 @@ vol. \bseriesno{194}.
 \bauthor{\bsnm{Mattingly}, \binits{J.C.}},
 \bauthor{\bsnm{Pardoux}, \binits{{\'E}.}}:
 \batitle{Malliavin calculus for the stochastic 2d navier--stokes equation}.
-\bjtitle{Communications on Pure and Applied Mathematics}
+\bjtitle{Commun. Pure Appl. Math.}
 \bvolume{59}(\bissue{12}),
 \bfpage{1742}--\blpage{1790}
 (\byear{2006})
@@ -515,7 +514,7 @@ vol. \bseriesno{194}.
 \bauthor{\bsnm{Bedrossian}, \binits{J.}},
 \bauthor{\bsnm{Punshon-Smith}, \binits{S.}}:
 \batitle{Chaos in stochastic 2d galerkin--navier--stokes}.
-\bjtitle{Communications in Mathematical Physics}
+\bjtitle{Commun. Math. Phys.}
 \bvolume{405},
 \bfpage{107}
 (\byear{2024})
